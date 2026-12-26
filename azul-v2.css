@@ -66,3 +66,51 @@ button:focus-visible,a:focus-visible {outline:3px solid #4c8de8;outline-offset:3
 }
 @media(max-height:630px) {.tela-senha {align-items:start;} .caixa-senha {margin:auto 0;padding-top:20px;padding-bottom:20px;} .icone-senha{width:58px;height:58px;font-size:30px;}}
 @media(prefers-reduced-motion:reduce) {.tela-senha,.caixa-senha,.icone-senha,.conteudo-inicial,.hero-conteudo { animation:none!important;transition:none!important; }}
+
+/* Sapphire glass navigation and music dock */
+.cabecalho,.nosso-spotify-dock,#nosso-spotify-panel {
+  background:#112c59;
+  color:#eaf3ff;
+  border:1px solid rgba(177,211,255,.36);
+  box-shadow:0 10px 30px rgba(5,22,65,.27),inset 0 1px 0 rgba(221,239,255,.20);
+}
+@supports ((backdrop-filter:blur(22px)) or (-webkit-backdrop-filter:blur(22px))) {
+  .cabecalho,.nosso-spotify-dock,#nosso-spotify-panel {
+    background:linear-gradient(125deg,rgba(19,49,99,.94),rgba(32,75,136,.89));
+    backdrop-filter:blur(22px) saturate(145%);
+    -webkit-backdrop-filter:blur(22px) saturate(145%);
+  }
+}
+.cabecalho {
+  border-width:0 0 1px;
+  padding:7px max(10px,env(safe-area-inset-left));
+}
+.cabecalho nav { gap:5px 9px; }
+.cabecalho a {
+  color:#eaf3ff;border:1px solid transparent;min-height:44px;
+  padding:10px 12px;border-radius:13px;display:inline-flex;align-items:center;
+  transition:background .2s,border-color .2s;
+}
+.cabecalho a:hover,.cabecalho a.ativo {
+  color:#fff;background:rgba(123,178,255,.19);border-color:rgba(172,209,255,.35);
+}
+.cabecalho a::after { background:#a7d6ff;bottom:3px;height:2px; }
+.cabecalho a:hover::after,.cabecalho a.ativo::after { width:36%; }
+#nosso-spotify-toggle { color:#eaf3ff; }
+.nosso-spotify-disc {
+  color:#fff;background:linear-gradient(145deg,#2461bd,#77abf2);
+  border:1px solid #b1d3ff82;box-shadow:inset 0 1px 0 #fff4,0 5px 15px #071c4b65;
+}
+.nosso-spotify-dock-text small {color:#c7deff;}
+.nosso-spotify-chevron {color:#b5d8ff;}
+#nosso-spotify-panel h2,.nosso-spotify-kicker {color:#eaf3ff;}
+#nosso-spotify-panel p,#nosso-spotify-status {color:#d3e5ff;}
+.nosso-spotify-actions button {background:linear-gradient(145deg,#2459b2,#3279df);border-color:#a6c9ff80;color:#fff;}
+.nosso-spotify-actions a {background:#ffffff13;border-color:#a6c9ff80;color:#eff6ff;}
+.cabecalho a:focus-visible,#nosso-spotify-toggle:focus-visible,.nosso-spotify-actions a:focus-visible,.nosso-spotify-actions button:focus-visible {outline:3px solid #b7e0ff;outline-offset:2px;}
+@media(max-width:600px) {
+  .cabecalho {padding:5px 9px;}
+  .cabecalho a {font-size:.77rem;padding:9px 11px;}
+  .cabecalho nav {flex-wrap:nowrap;overflow-x:auto;scrollbar-color:#709bd777 transparent;}
+}
+@media(prefers-reduced-motion:reduce) {.cabecalho a{transition:none;}}
