@@ -21,6 +21,7 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="spotify-player.css">
+    <link rel="stylesheet" href="azul-v2.css">
 </head>
 
 <body>
@@ -77,7 +78,7 @@
         ></p>
 
     </div>
-<main id="conteudo" class="conteudo-principal"></main>
+
 </div>
 
     <!-- =====================================================
@@ -2507,20 +2508,27 @@ Com amor"
          RODAPÉ
     ====================================================== -->
 
-    <section id="nossa-musica" class="nosso-spotify-section" aria-labelledby="nosso-spotify-title">
-  <div class="nosso-spotify-card">
-    <p class="nosso-spotify-kicker">♡ NOSSA TRILHA SONORA</p>
-    <h2 id="nosso-spotify-title">Meus pensamentos em música</h2>
-    <p>Uma playlist para acompanhar as nossas memórias.</p>
-    <div class="nosso-spotify-actions">
-      <button id="nosso-spotify-play" type="button" disabled>♫ Tocar playlist</button>
-      <a href="https://open.spotify.com/playlist/1DttYlUZioePhZ7NllMllm" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
+    <aside id="nossa-musica" class="nosso-spotify-section" aria-label="Nossa trilha sonora" hidden>
+  <div class="nosso-spotify-dock">
+    <button id="nosso-spotify-toggle" type="button" aria-expanded="false" aria-controls="nosso-spotify-panel">
+      <span class="nosso-spotify-disc" aria-hidden="true">♫</span>
+      <span class="nosso-spotify-dock-text"><strong>Nossa música</strong><small>Meus pensamentos em música</small></span>
+      <span class="nosso-spotify-chevron" aria-hidden="true">⌃</span>
+    </button>
+    <div id="nosso-spotify-panel" hidden>
+      <p class="nosso-spotify-kicker">♡ NOSSA TRILHA SONORA</p>
+      <h2 id="nosso-spotify-title">Meus pensamentos em música</h2>
+      <p>Uma playlist para acompanhar as nossas memórias.</p>
+      <div class="nosso-spotify-actions">
+        <button id="nosso-spotify-play" type="button" disabled>♫ Tocar playlist</button>
+        <a href="https://open.spotify.com/playlist/1DttYlUZioePhZ7NllMllm" target="_blank" rel="noopener noreferrer">Ouvir músicas completas no Spotify ↗</a>
+      </div>
+      <p id="nosso-spotify-status" class="nosso-spotify-status" role="status">Carregando o player oficial…</p>
+      <div id="nosso-spotify-mount"></div>
+      <p class="nosso-spotify-note">Se ouvir apenas prévias, abra a playlist no aplicativo Spotify ou em um navegador compatível e entre na sua conta. A reprodução depende do Spotify.</p>
     </div>
-    <p id="nosso-spotify-status" class="nosso-spotify-status" role="status">Carregando o player oficial…</p>
-    <div id="nosso-spotify-mount"></div>
-    <noscript><p>Use o link acima para ouvir no Spotify.</p></noscript>
   </div>
-</section>
+</aside>
 
     <footer class="rodape">
 

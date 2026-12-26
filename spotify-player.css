@@ -1,13 +1,25 @@
-/* Scoped layout: no modifications to the other sections. */
-#nossa-musica {padding: clamp(24px, 5vw, 56px) 10px;scroll-margin-top: 100px;}
-#nossa-musica .nosso-spotify-card {max-width: 640px;margin: 0 auto;padding: clamp(10px, 3vw, 24px);box-sizing: border-box;border: 1px solid #bcd6f8;border-radius: 20px;background: #f5f9ff;color: #172554;box-shadow: 0 12px 36px rgba(37,99,235,.1);text-align:center;}
-#nossa-musica .nosso-spotify-kicker {font-size: .75rem;letter-spacing: .14em;font-weight:700;color:#1e3a8a;margin: 0 0 .5rem;}
-#nossa-musica h2 {font-family: "Cormorant Garamond", Georgia, serif;font-size:clamp(1.5rem, 5vw, 2.5rem);line-height:1.15;margin:.25rem 0 .6rem;}
-#nossa-musica .nosso-spotify-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0;}
-#nossa-musica .nosso-spotify-actions button,#nossa-musica .nosso-spotify-actions a {font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #1e3a8a;background:#1e3a8a;color:#fff;text-decoration:none;font-weight:600;}
-#nossa-musica .nosso-spotify-actions a {background:transparent;color:#1e3a8a;}
-#nossa-musica .nosso-spotify-actions button:disabled {opacity:.6;cursor:default;}
-#nossa-musica .nosso-spotify-status {font-size:.83rem;min-height:1.3em;margin:0 0 12px;color:#344a73;}
+/* Expandable dock, independent of the original page flow. */
+#nossa-musica[hidden],#nosso-spotify-panel[hidden]{display:none!important}
+#nossa-musica{position:fixed;left:clamp(10px,2.5vw,28px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:1100;width:min(340px,calc(100vw - 80px));color:#153976;isolation:isolate;}
+.nosso-spotify-dock {position:relative;border:1px solid #c5daf6;border-radius:23px;background:linear-gradient(135deg,#fffffffa,#e6f0fffa);box-shadow:0 16px 42px #102b5b40;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);}
+#nosso-spotify-toggle {display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:60px;width:100%;border:0;background:transparent;color:#153976;padding:9px 12px;text-align:left;cursor:pointer;border-radius:23px;}
+.nosso-spotify-disc {display:grid;place-items:center;flex:0 0 40px;height:40px; border-radius:50%;background:linear-gradient(150deg,#153976,#4d8bf0);color:#fff;font-size:1.3rem;box-shadow:0 7px 15px #2762b74d;}
+.nosso-spotify-dock-text {min-width:0;flex:1;display:flex;flex-direction:column;line-height:1.35;}
+.nosso-spotify-dock-text strong {font-size:.86rem;font-weight:700;}
+.nosso-spotify-dock-text small {font-size:.68rem;color:#415d82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nosso-spotify-chevron{font-size:1.2rem;transition:transform .2s;}
+#nosso-spotify-toggle[aria-expanded=true] .nosso-spotify-chevron{transform:rotate(180deg);}
+#nosso-spotify-panel {position:absolute;bottom:calc(100% + 9px);left:0; width:min(380px,calc(100vw - 22px));max-height:min(70dvh,570px);overflow:auto;overscroll-behavior:contain;padding:14px;border-radius:23px;border:1px solid #c5daf6;background:#f5f9ff;box-shadow:0 16px 42px #102b5b40;}
+.nosso-spotify-kicker {font-size:.68rem;letter-spacing:.14em;font-weight:700;color:#285a9f;margin:0 0 .4rem;}
+#nosso-spotify-panel h2 {font-family:"Cormorant Garamond",Georgia,serif;font-size:1.8rem;line-height:1.05;margin:.3rem 0 .5rem;}
+#nosso-spotify-panel p {font-size:.8rem;line-height:1.5;color:#415d82;}
+.nosso-spotify-actions {display:flex;flex-direction:column;gap:7px;margin:12px 0;}
+.nosso-spotify-actions button,.nosso-spotify-actions a {font:inherit;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:13px;border:1px solid #2867d8;background:#2459b2;color:#fff;text-decoration:none;font-weight:600;font-size:.78rem;text-align:center;}
+.nosso-spotify-actions a {background:#fff;color:#153976;}
+.nosso-spotify-actions button:disabled {opacity:.6;cursor:default;}
+#nosso-spotify-status {margin:6px 0 9px;}
 #nosso-spotify-mount {width:100%;min-height:152px;}
 #nosso-spotify-mount iframe {display:block;width:100%;max-width:100%;border:0;border-radius:12px;margin:0;}
-@media(max-width:360px){#nossa-musica{padding-left:4px;padding-right:4px;}#nossa-musica .nosso-spotify-card{padding:8px;}}
+.nosso-spotify-note {margin-top:8px;}
+@media(max-width:380px) {#nossa-musica{width:calc(100vw - 76px);} #nosso-spotify-panel{max-height:60dvh;padding:10px;}}
+@media(prefers-reduced-motion:reduce){.nosso-spotify-chevron{transition:none;}}

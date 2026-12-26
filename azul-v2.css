@@ -1,0 +1,68 @@
+/* Nosso Cantinho 2.0: editorial sapphire, independent visual layer. */
+:root {
+  --azul:#2867d8; --azul-claro:#dceaff; --azul-medio:#7cb8ff; --azul-escuro:#153976;
+  --azul-profundo:#0b1e41; --fundo:#f1f6ff; --preto:#10284a; --cinza:#50637c;
+  --borda:rgba(35,93,170,.15); --sombra:0 18px 52px rgba(25,65,131,.11);
+  --sombra-forte:0 24px 64px rgba(12,49,112,.19);
+}
+html { color-scheme:light; }
+body { background:radial-gradient(ellipse at 10% 10%,#e4eeff 0,transparent 30%),linear-gradient(150deg,#f8fbff,#eef5ff 55%,#fff); }
+.tela-senha {
+  display:grid; place-items:center; overflow:auto; padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  min-block-size:0; background:radial-gradient(ellipse at 10% 10%,#2757a0 0,transparent 48%),radial-gradient(ellipse at 92% 90%,#366bba 0,transparent 46%),linear-gradient(135deg,#0b1735 8%,#142d5d 58%,#0b1d40);
+  isolation:isolate;
+}
+.tela-senha::before,.tela-senha::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; }
+.tela-senha::before { background-image:radial-gradient(circle,#d5eaffb8 0 1px,transparent 2px),radial-gradient(circle,#89c8ff85 0 1px,transparent 2px);background-size:83px 97px,139px 161px;background-position:12px 34px,57px 7px;opacity:.38; }
+.tela-senha::after { background:radial-gradient(ellipse at 50% 15%,#84bfff35,transparent 50%); }
+.caixa-senha {
+  position:relative; width:min(100%,430px); min-width:0; padding:clamp(26px,6vw,42px) clamp(20px,6vw,40px);
+  border:1px solid #c5dfff69; border-radius:32px; box-shadow:0 28px 90px #010a2d63,inset 0 1px 0 #ffffffb3;
+  background:linear-gradient(145deg,#fffffffa,#e8f3ffef); backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px); margin:0;
+}
+.icone-senha { display:grid; place-items:center; width:76px;height:76px;margin:0 auto 13px;font-size:38px; border-radius:26px;background:linear-gradient(135deg,#d9eaff,#fff);border:1px solid #c4d8f6;box-shadow:0 10px 25px #2b6dd02c;animation:flutuar 4s ease-in-out infinite; }
+.senha-pequeno { font-size:.73rem; letter-spacing:.10em; color:#36588c; font-weight:600;line-height:1.55; }
+.caixa-senha h1 { font-size:clamp(2.7rem,9vw,4rem); letter-spacing:-.045em; margin:12px 0 16px;line-height:1; color:#173c79; }
+.senha-mensagem { font-size:.92rem; line-height:1.65; margin-bottom:20px;color:#415b7a; }
+#senhaEntrada {background:#fff;border:1px solid #adc7e9;min-height:52px;font-size:16px;box-shadow:inset 0 2px 6px #1539760b;}
+#botaoEntrar,#botao-historia,.botao { min-height:46px;background:linear-gradient(135deg,#16418f,#397be6);color:#fff;border:1px solid #729ff0;border-radius:17px;box-shadow:0 13px 25px #1e54ac35; }
+#botaoEntrar {font-size:.94rem;line-height:1.4;padding:14px 12px;}
+#botaoEntrar:focus-visible,#senhaEntrada:focus-visible {outline:3px solid #3c78d9;outline-offset:3px;}
+.erro-senha {margin-top:8px;}
+.inicial,.hero { isolation:isolate; background:radial-gradient(ellipse at 20% 10%,#407acb70,transparent 48%),radial-gradient(ellipse at 95% 85%,#639dff60,transparent 45%),linear-gradient(145deg,#0c1a3b,#183e77 70%,#102a5b); color:#fff; }
+.inicial {min-height:100svh; }
+.hero { min-height:65vh; padding:clamp(60px,10vw,116px) 22px; }
+.conteudo-inicial,.hero-conteudo { position:relative; padding:clamp(26px,6vw,58px); width:min(96%,850px); border:1px solid #c2ddff45; border-radius:35px;background:linear-gradient(125deg,#ffffff17,#c6ddff0b);box-shadow:0 30px 85px #00000025; }
+.conteudo-inicial h1,.hero-conteudo h2 {color:#f8fbff;text-shadow:0 5px 30px #00133344;letter-spacing:-.04em;line-height:1.02;}
+.conteudo-inicial p:not(.texto-inicial-pequeno),.hero-conteudo p {color:#dceaff;line-height:1.65;}
+.texto-inicial-pequeno {color:#b2d5ff;text-transform:uppercase;letter-spacing:.12em;}
+.cabecalho {background:#f8fbfff0;border-bottom:1px solid #cbdcf5;box-shadow:0 7px 25px #15397612;}
+.cabecalho nav {gap:4px 13px;}
+.cabecalho a {padding:12px 8px;min-height:44px;color:#244773;font-weight:600;white-space:nowrap;}
+.secao {scroll-margin-top:70px;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px);}
+.titulo-secao h2 {letter-spacing:-.035em;color:#153976;}
+.titulo-secao>span {color:#245aab;letter-spacing:.13em;}
+.titulo-secao p {color:#455e80;}
+.timeline-conteudo,.momento-texto,.lugar-card,.futuro-grid article,.texto-carta,.carta-conteudo,.contador-especial { border:1px solid #d1e1f9;border-radius:24px;background:linear-gradient(150deg,#ffffff,#f0f6ff);box-shadow:0 17px 44px #1a498b12; }
+.momento-conteudo,.foto { border:5px solid #fff;box-shadow:0 18px 42px #1b40772c;border-radius:24px; }
+.momento-conteudo img,.foto img {border-radius:17px;}
+.foto-info {background:linear-gradient(0deg,#0a1c40ed,#193a7960 75%,transparent); }
+.contador-box .tempo {border:1px solid #c3d9f7;background:linear-gradient(150deg,#fff,#e6f0ff);box-shadow:0 12px 26px #496e9f20;}
+.contador-box .tempo strong {color:#1b4b9d;}
+.rodape { background:linear-gradient(150deg,#0b1b40,#153970);color:#e5f0ff;padding-bottom:105px; }
+.rodape h3,.rodape p,.rodape span {color:#e5f0ff;}
+button:focus-visible,a:focus-visible {outline:3px solid #4c8de8;outline-offset:3px;}
+@media(max-width:600px) {
+ .tela-senha {align-items:center;}
+ .caixa-senha {border-radius:26px;}
+ .conteudo-inicial,.hero-conteudo {width:100%;padding:28px 16px;}
+ .conteudo-inicial h1 {font-size:clamp(2.5rem,9.8vw,3.9rem);}
+ .hero-conteudo h2 {font-size:clamp(2.3rem,8.8vw,3.7rem);}
+ .cabecalho nav {flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;max-width:100%;gap:6px;padding:0 4px;}
+ .cabecalho a {flex-shrink:0;font-size:.77rem;padding:12px 8px;}
+ .secao {padding-left:16px;padding-right:16px;}
+ .titulo-secao h2 {font-size:clamp(2.4rem,8.5vw,3.8rem);}
+ .foto,.momento-conteudo {border-width:3px;border-radius:20px;}
+}
+@media(max-height:630px) {.tela-senha {align-items:start;} .caixa-senha {margin:auto 0;padding-top:20px;padding-bottom:20px;} .icone-senha{width:58px;height:58px;font-size:30px;}}
+@media(prefers-reduced-motion:reduce) {.tela-senha,.caixa-senha,.icone-senha,.conteudo-inicial,.hero-conteudo { animation:none!important;transition:none!important; }}
