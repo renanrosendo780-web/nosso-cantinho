@@ -1,47 +1,46 @@
-/* A narrow rail makes the ASCII companion its own touch target. */
-#cantinho-gato[hidden]{display:none!important}
+/* Character-only companion: no panel, fill, border, or box shadow. */
+#cantinho-gato[hidden],#cantinho-gato [hidden]{display:none!important}
 #cantinho-gato{
- position:fixed;top:0;right:max(5px,env(safe-area-inset-right));z-index:970;
- width:54px;height:58px;min-height:44px;min-width:44px;
- display:grid;place-items:center;padding:0;
- border:1px solid #d8e8ffab;border-radius:17px;
- color:#e7f4ff;background:linear-gradient(155deg,#285b9adf,#183f75ed);
- box-shadow:0 5px 16px #183c7140,inset 0 1px 0 #b7dbff99;
+ position:fixed;top:0;right:max(4px,env(safe-area-inset-right));z-index:970;
+ width:clamp(112px,33vw,132px);height:clamp(112px,33vw,132px);min-width:44px;min-height:44px;
+ display:grid;place-items:center;padding:0;margin:0;
+ appearance:none;-webkit-appearance:none;
+ border:0;border-radius:0;background:transparent!important;box-shadow:none!important;transition:none!important;gap:0;
  cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
  -webkit-tap-highlight-color:transparent;will-change:transform;
 }
-#cantinho-gato:hover{background:linear-gradient(155deg,#3274b7,#173d79)}
-#cantinho-gato:focus-visible{outline:3px solid #91bcff;outline-offset:2px}
-#cantinho-gato .gato-ascii{
- display:block;white-space:pre;font:600 8px/1.02 ui-monospace,monospace;
- letter-spacing:0;text-align:left;text-shadow:0 0 6px #6eb3ff;color:inherit;pointer-events:none;
-}
-#cantinho-gato[data-pose="pet"]{border-color:#f6c9ed;color:#fff1fa}
-#cantinho-gato[data-pose="curious"]{border-color:#d2efff;color:#f0f9ff}
-@media (max-width:1360px){
- body.gato-ativo #conteudo > .secao{
-   padding-inline-end:max(66px,env(safe-area-inset-right));
+#cantinho-gato:focus-visible{outline:2px dashed #6f9be7;outline-offset:1px}
+#cantinho-gato .gato-ascii{display:block;width:100%;height:100%;pointer-events:none;background:transparent}
+#cantinho-gato .gato-fallback{display:block;white-space:pre;font:700 clamp(3px,1.1vw,5px)/1 ui-monospace,monospace;color:#758297;pointer-events:none}
+#cantinho-gato[data-pose="pet"]::after{content:"<3";position:absolute;top:0;right:8%;font:700 13px/1 ui-monospace,monospace;color:#f07eb2;pointer-events:none}
+#cantinho-gato[data-pose="curious"]::after{content:"?";position:absolute;top:2%;right:13%;font:700 14px/1 ui-monospace,monospace;color:#579ef6;pointer-events:none}
+@media(max-width:359px){#cantinho-gato{width:86px;height:86px}}
+@media(min-width:600px){#cantinho-gato{width:130px;height:130px}}
+@media(min-width:900px){#cantinho-gato{width:155px;height:155px;right:max(8px,env(safe-area-inset-right))}}
+/* Preserve a clear lane; the blue section backgrounds still span full width. */
+@media(max-width:899px){
+ body.gato-ativo #conteudo > .secao,body.gato-ativo #conteudo > .hero,body.gato-ativo #inicio,body.gato-ativo .rodape{
+  padding-inline-end:140px;
  }
- body.gato-ativo #conteudo > .hero{
-   padding-inline-end:max(66px,env(safe-area-inset-right));
- }
- body.gato-ativo #inicio{
-   padding-inline-end:max(66px,env(safe-area-inset-right));
- }
+ body.gato-ativo #conteudo>:is(.secao,.hero){padding-inline-start:12px}
+ body.gato-ativo .titulo-secao h2{overflow-wrap:anywhere;font-size:clamp(1.75rem,6.3vw,2.7rem)}
+ body.gato-ativo .galeria-grid,body.gato-ativo .contador-box,body.gato-ativo .contador-aniversario{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.gato-ativo .contador-box > *,body.gato-ativo .contador-aniversario > *{min-width:0;overflow-wrap:anywhere}
+ body.gato-ativo .contador-box strong,body.gato-ativo .contador-aniversario strong{font-size:clamp(1.5rem,5vw,2.35rem)}
+ body.gato-ativo :is(.momento,.lugar-card,.texto-carta,.cem-coisas-grid article){min-width:0;overflow-wrap:anywhere}
+ body.gato-ativo :is(.botao,.envelope-botao){max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
-@media(min-width:900px){
- #cantinho-gato{width:64px;height:64px;right:max(7px,env(safe-area-inset-right));}
- #cantinho-gato .gato-ascii{font-size:9px;}
+@media(max-width:420px){body.gato-ativo .galeria-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:359px){
+ body.gato-ativo #conteudo>.secao,body.gato-ativo #conteudo>.hero,body.gato-ativo #inicio,body.gato-ativo .rodape{padding-inline-end:94px}
+ body.gato-ativo .galeria-grid{grid-template-columns:minmax(0,1fr)}
 }
-@media(min-width:900px) and (max-width:1360px){
- body.gato-ativo #conteudo > .secao,body.gato-ativo #conteudo > .hero,body.gato-ativo #inicio{padding-inline-end:78px}
+@media(min-width:600px) and (max-width:899px){
+ body.gato-ativo #conteudo>.secao,body.gato-ativo #conteudo>.hero,body.gato-ativo #inicio,body.gato-ativo .rodape{padding-inline-end:138px}
+}
+@media(min-width:900px) and (max-width:1510px){
+ body.gato-ativo #conteudo>.secao{padding-inline-end:max(25px,calc(172px - max(0px,(100vw - 1200px)/2)))}
+ body.gato-ativo #conteudo>.hero,body.gato-ativo #inicio,body.gato-ativo .rodape{padding-inline-end:172px}
 }
 @media(prefers-reduced-motion:reduce){#cantinho-gato{will-change:auto}}
-@media(max-height:209px){#cantinho-gato{display:none!important}}
-@media(max-width:1360px){body.gato-ativo .rodape{padding-inline-end:78px}}
-@media(max-width:420px){
- body.gato-ativo .galeria-grid,body.gato-ativo .contador-box,body.gato-ativo .contador-aniversario{grid-template-columns:repeat(2,minmax(0,1fr))}
- body.gato-ativo .contador-box > *,body.gato-ativo .contador-aniversario > *{min-width:0}
- body.gato-ativo .titulo-secao h2{overflow-wrap:anywhere}
- body.gato-ativo #conteudo > .secao{padding-inline-start:12px}
-}
+@media(max-height:259px){#cantinho-gato{display:none!important}}
