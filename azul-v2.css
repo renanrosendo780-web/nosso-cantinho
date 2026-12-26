@@ -114,3 +114,104 @@ button:focus-visible,a:focus-visible {outline:3px solid #4c8de8;outline-offset:3
   .cabecalho nav {flex-wrap:nowrap;overflow-x:auto;scrollbar-color:#709bd777 transparent;}
 }
 @media(prefers-reduced-motion:reduce) {.cabecalho a{transition:none;}}
+
+/* Nosso Cantinho 2.2 — a noite azul se transforma em aurora. */
+:root {--dawn-surface:#d8e8fc;--dawn-tail:clamp(124px,19vw,220px);--pearl-surface:#eaf3ff;}
+body {background-color:var(--dawn-surface);}
+#conteudo.conteudo-principal {
+  background-color:var(--dawn-surface);
+  background-image:linear-gradient(180deg,transparent 0,transparent 800px,#e8f2ff65 1500px,transparent 2400px);
+  isolation:isolate;
+}
+/* A dedicated empty visual tail means no light gradient under the hero text. */
+.hero {
+  padding-bottom:calc(clamp(56px,8vw,96px) + var(--dawn-tail));
+}
+.hero::after {
+  content:"";position:absolute;inset:auto 0 0;height:var(--dawn-tail);z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 0%,#2f5488 26%,#759acb 63%,#b7d0f3 85%,var(--dawn-surface) 100%);
+}
+.hero-conteudo {z-index:1;}
+#historia {
+  padding-top:clamp(45px,7vw,86px);
+  max-width:1200px;
+}
+#conteudo > .secao:not(.surpresa):not(#aniversario) {isolation:isolate;}
+/* Blue chapters: luminous frames instead of abrupt white panels. */
+.titulo-secao {
+  position:relative;isolation:isolate;padding:18px 12px 24px;
+  margin-bottom:clamp(35px,7vw,64px);
+}
+.titulo-secao::before {
+  content:"";position:absolute;z-index:-1;inset:-12px -4px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,#ffffff7d,transparent 65%),
+    radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 54%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 80% 17%,#74a6e5bd 0 1px,transparent 2px),
+    radial-gradient(circle at 20% 68%,#74a6e5bd 0 1px,transparent 2px);
+  border-radius:44px;
+}
+.titulo-secao::after {
+  content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(210px,55%);height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#83aee8,#376ba9,#83aee8,transparent);
+}
+.titulo-secao>span,.motivos .titulo-secao>span {
+  display:grid;place-items:center;width:62px;height:62px;margin:0 auto 19px;
+  color:#245aab;letter-spacing:normal;line-height:1;font-size:1.8rem;border-radius:22px;
+  background:linear-gradient(145deg,#f8fbff,#c7defa);border:1px solid #f5f9ff;
+  box-shadow:0 9px 24px #2d5d9b28,inset 0 1px 0 #fff;
+}
+.titulo-secao h2,.motivos .titulo-secao h2 {
+  color:#12396f;background:none;-webkit-text-fill-color:currentColor;
+  text-shadow:0 2px 0 #ffffff9c;line-height:1.05;
+}
+.titulo-secao p {color:#344f71;}
+.momento-conteudo,.foto {
+  border:1px solid #f4f9ff;padding:5px;
+  background:linear-gradient(150deg,#fff,#9ec2ef 50%,#edf5ff);
+  box-shadow:0 22px 45px #234b8740,0 1px 0 #fff inset;
+}
+.momento-conteudo img,.foto img {border-radius:18px;}
+.momento-texto,.timeline-conteudo,.texto-carta,.carta-conteudo,
+.lugar-card,.futuro-grid article,.curiosidades-grid article,.motivos-grid .motivo,
+.contador-especial,.tempo-especial-grid>div,.envelope-botao,.mensagem-envelope,.conteudo-secreto,.surpresa-mensagem {
+  background:radial-gradient(ellipse at 4% 0%,#ffffffb0,transparent 47%),linear-gradient(145deg,#eaf4ff,#cbdff9);
+  border:1px solid #a9c8ee;
+  box-shadow:0 16px 39px #214b8120,inset 0 1px 0 #fff;
+}
+.momento-texto {background:radial-gradient(ellipse at 9% 0%,#fff,transparent 45%),linear-gradient(140deg,#ecf4ff,#cee1fb);border-radius:27px;}
+.momento-texto span {color:#205ba7;}
+.momento-texto h3 {color:#12396f;}
+.momento-texto p,.timeline-conteudo p {color:#344f71;}
+.galeria {background:radial-gradient(ellipse at 50% 50%,#edf6ffae,transparent 76%);}
+.motivos-grid .motivo::before {color:#1d4e98;opacity:.8;}
+.motivos-grid .motivo::after {background:#2a6ccc12;}
+.motivos-grid .motivo>span {background:linear-gradient(135deg,#eef6ff,#bad6ff);border-color:#b5d3f6;box-shadow:0 8px 22px #235eac24;}
+.motivos-grid .motivo h3 {color:#183e76;}
+.motivos-grid .motivo p {color:#425c7c;}
+.motivos-grid .motivo:hover {border-color:#75a5e1;box-shadow:0 18px 40px #163d7233;}
+#aniversario {background:radial-gradient(ellipse at center,#eaf5ff,transparent 72%);border:0;margin:0;}
+#aniversario .titulo-secao h2 {color:#153976;-webkit-text-fill-color:currentColor;background:none;}
+.surpresa {background:radial-gradient(ellipse at center,#eaf5ff,transparent 72%);}
+.rodape {background:linear-gradient(180deg,var(--dawn-surface) 0%,#315a96 30%,#0b1b40 100%);padding-top:clamp(112px,15vw,180px);}
+.rodape-conteudo {padding:24px 18px;border:1px solid #a9cdf947;border-radius:26px;background:#09234b55;max-width:620px;}
+/* Progressive enhancement: do not hide content on browsers without scroll animations. */
+@keyframes cantinho-reveal {from{opacity:.65;transform:translateY(20px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+@supports (animation-timeline: view()) {
+  .titulo-secao {animation:cantinho-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 26%;}
+}
+@media (hover:hover) {
+  .momento-texto,.timeline-conteudo,.lugar-card,.futuro-grid article,.curiosidades-grid article {transition:box-shadow .35s ease,border-color .35s ease;}
+  .momento-texto:hover,.timeline-conteudo:hover,.lugar-card:hover,.futuro-grid article:hover,.curiosidades-grid article:hover {border-color:#80aee9;box-shadow:0 22px 48px #244e8e2f,inset 0 1px 0 #fff;}
+}
+@media(max-width:600px) {
+  :root {--dawn-tail:136px;}
+  .hero{padding-top:58px;padding-bottom:calc(50px + var(--dawn-tail));}
+  .titulo-secao{padding:12px 8px 20px;}
+  .titulo-secao>span,.motivos .titulo-secao>span{width:54px;height:54px;border-radius:18px;font-size:1.6rem;}
+  .momento-conteudo,.foto{padding:4px;border-radius:22px;}
+  .momento-texto{padding:24px 18px;}
+  .rodape-conteudo{margin:0 14px;}
+}
+@media(prefers-reduced-motion:reduce){.titulo-secao{animation:none!important;transform:none!important;opacity:1!important;}}
