@@ -1,0 +1,13 @@
+/* Scoped layout: no modifications to the other sections. */
+#nossa-musica {padding: clamp(24px, 5vw, 56px) 10px;scroll-margin-top: 100px;}
+#nossa-musica .nosso-spotify-card {max-width: 640px;margin: 0 auto;padding: clamp(10px, 3vw, 24px);box-sizing: border-box;border: 1px solid #bcd6f8;border-radius: 20px;background: #f5f9ff;color: #172554;box-shadow: 0 12px 36px rgba(37,99,235,.1);text-align:center;}
+#nossa-musica .nosso-spotify-kicker {font-size: .75rem;letter-spacing: .14em;font-weight:700;color:#1e3a8a;margin: 0 0 .5rem;}
+#nossa-musica h2 {font-family: "Cormorant Garamond", Georgia, serif;font-size:clamp(1.5rem, 5vw, 2.5rem);line-height:1.15;margin:.25rem 0 .6rem;}
+#nossa-musica .nosso-spotify-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0;}
+#nossa-musica .nosso-spotify-actions button,#nossa-musica .nosso-spotify-actions a {font:inherit;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #1e3a8a;background:#1e3a8a;color:#fff;text-decoration:none;font-weight:600;}
+#nossa-musica .nosso-spotify-actions a {background:transparent;color:#1e3a8a;}
+#nossa-musica .nosso-spotify-actions button:disabled {opacity:.6;cursor:default;}
+#nossa-musica .nosso-spotify-status {font-size:.83rem;min-height:1.3em;margin:0 0 12px;color:#344a73;}
+#nosso-spotify-mount {width:100%;min-height:152px;}
+#nosso-spotify-mount iframe {display:block;width:100%;max-width:100%;border:0;border-radius:12px;margin:0;}
+@media(max-width:360px){#nossa-musica{padding-left:4px;padding-right:4px;}#nossa-musica .nosso-spotify-card{padding:8px;}}

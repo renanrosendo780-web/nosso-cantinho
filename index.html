@@ -20,6 +20,7 @@
     >
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="spotify-player.css">
 </head>
 
 <body>
@@ -141,6 +142,7 @@
                 <a href="#abra-quando">Abra Quando</a>
 
                 <a href="#surpresa">Surpresa</a>
+                <a href="#nossa-musica">Música</a>
 
             </nav>
 
@@ -2505,6 +2507,21 @@ Com amor"
          RODAPÉ
     ====================================================== -->
 
+    <section id="nossa-musica" class="nosso-spotify-section" aria-labelledby="nosso-spotify-title">
+  <div class="nosso-spotify-card">
+    <p class="nosso-spotify-kicker">♡ NOSSA TRILHA SONORA</p>
+    <h2 id="nosso-spotify-title">Meus pensamentos em música</h2>
+    <p>Uma playlist para acompanhar as nossas memórias.</p>
+    <div class="nosso-spotify-actions">
+      <button id="nosso-spotify-play" type="button" disabled>♫ Tocar playlist</button>
+      <a href="https://open.spotify.com/playlist/1DttYlUZioePhZ7NllMllm" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
+    </div>
+    <p id="nosso-spotify-status" class="nosso-spotify-status" role="status">Carregando o player oficial…</p>
+    <div id="nosso-spotify-mount"></div>
+    <noscript><p>Use o link acima para ouvir no Spotify.</p></noscript>
+  </div>
+</section>
+
     <footer class="rodape">
 
         <div class="rodape-conteudo">
@@ -2535,6 +2552,7 @@ Com amor"
     ====================================================== -->
 
     <script src="script.js"></script>
+    <script src="spotify-player.js"></script>
 
 </body>
 
