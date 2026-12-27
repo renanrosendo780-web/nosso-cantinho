@@ -1,0 +1,155 @@
+/* Nosso Cantinho 2.6 — três capítulos de uma mesma noite azul.
+   Camada exclusivamente visual: textos, imagens, player, gato e ações originais. */
+:root{
+ --cantinho-noite:#132b4e;--cantinho-luar:#d8e8fc;--cantinho-ouro:#ffe5a4;
+ --cantinho-vidro:#d7e8fc;--cantinho-ink:#183758;
+}
+/* Polaroides: legendas de verdade visíveis, inclusive sem hover. */
+#galeria .galeria-grid{
+ padding:clamp(10px,2vw,22px);gap:clamp(14px,2.2vw,26px);
+ border:1px solid #92b6de88;border-radius:28px;
+ background:radial-gradient(circle at 20% 0%,#8fb9ea57,transparent 28%),
+ linear-gradient(155deg,#174071,#497caa 48%,#aecbea);
+ box-shadow:0 22px 55px #234b8730,inset 0 1px 0 #d8e8fc7a;
+}
+#galeria .foto{
+ display:flex;flex-direction:column;min-width:0;aspect-ratio:auto;
+ padding:7px 7px 3px;border:1px solid #f6faff;border-radius:9px;
+ background:linear-gradient(155deg,#fcfdff,#e6eef9);
+ box-shadow:0 12px 22px #102a4f52;
+}
+#galeria .foto img{
+ display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;
+ border-radius:4px;min-width:0;
+}
+#galeria .foto-info{
+ position:relative;inset:auto;opacity:1;transform:none;
+ margin:0;padding:7px 3px 8px;gap:5px;
+ background:transparent;border:0;border-radius:0;box-shadow:none;
+ backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--cantinho-ink);
+ align-items:flex-start;min-width:0;
+}
+#galeria .foto-info p{color:var(--cantinho-ink);min-width:0;overflow-wrap:anywhere;}
+#galeria .foto::after{
+ content:"";pointer-events:none;position:absolute;z-index:1;top:0;left:38%;width:24%;height:13px;
+ background:linear-gradient(100deg,#ffffff9c,#d3e1f5d9,#ffffff91);
+ border:1px solid #fff9;transform:rotate(-5deg);
+}
+@media(min-width:900px) and (hover:hover){
+ #galeria .foto.visivel:nth-child(odd){transform:rotate(-1.2deg)}
+ #galeria .foto.visivel:nth-child(even){transform:rotate(1.2deg)}
+ #galeria .foto.visivel:hover{transform:rotate(0) translateY(-4px)}
+}
+#galeria .foto:hover img{transform:none;filter:none}
+#galeria .foto:hover .foto-info{transform:none;opacity:1}
+/* A história vira um fio de estrelas; cards preservam texto/ícones reais. */
+#timeline .timeline-container{
+ padding:28px clamp(20px,4vw,40px) 16px;
+ border:1px solid #8cafd388;border-radius:28px;
+ background:
+ radial-gradient(circle at 12% 7%,#fff9 0 1px,transparent 2px),
+ radial-gradient(circle at 81% 14%,#ffe9b0b0 0 1px,transparent 3px),
+ radial-gradient(circle at 18% 58%,#cfe6ff9f 0 1px,transparent 2px),
+ radial-gradient(circle at 88% 78%,#fff9 0 1px,transparent 2px),
+ radial-gradient(ellipse at 90% 5%,#699bcc67,transparent 52%),
+ linear-gradient(165deg,#132b4e,#345a84 58%,#648eb4);
+ box-shadow:0 24px 56px #1d447b35,inset 0 1px 0 #d6ebff70;
+}
+#timeline .timeline-container::before{
+ top:26px;bottom:26px;width:2px;
+ background:repeating-linear-gradient(to bottom,#d5eaffdd 0 4px,transparent 4px 10px);
+ box-shadow:none;border-radius:0;
+}
+#timeline .timeline-conteudo{
+ position:relative;min-width:0;padding:clamp(13px,2vw,22px);overflow-wrap:anywhere;
+ background:linear-gradient(145deg,#284a73,#365b83);
+ border:1px solid #a7c6e2a6;border-radius:19px;
+ color:#f3f8ff;box-shadow:0 12px 23px #071e3b59,inset 0 1px 0 #d1e7ff48;
+}
+#timeline .timeline-conteudo h3,#timeline .timeline-conteudo p{color:#f4f8ff}
+#timeline .timeline-data{color:#ffedb8;background:#213d60;border:1px solid #e1cc9c55;overflow-wrap:anywhere}
+#timeline .timeline-ponto{
+ background:linear-gradient(145deg,#fff4c8,#dfb86c);
+ border:2px solid #fff0c1;color:#213b5c;
+ box-shadow:0 0 0 4px #ffe8ab29,0 0 19px #ffe2a7a6;
+}
+#timeline .timeline-ponto::after{
+ content:"";position:absolute;width:8px;height:8px;top:-9px;right:-9px;
+ background:#fff4d3;transform:rotate(45deg);box-shadow:0 0 9px #ffd77c;pointer-events:none
+}
+@media(max-width:768px){
+ #timeline .timeline-container{padding:24px 10px 14px 9px}
+ #timeline .timeline-container::before{left:24px}
+ #timeline .timeline-item,#timeline .timeline-item:nth-child(even){padding-left:38px;padding-right:0;margin-left:0;width:100%}
+ #timeline .timeline-ponto,#timeline .timeline-item:nth-child(even) .timeline-ponto{left:0;right:auto}
+ #timeline .timeline-conteudo{padding:12px 10px}
+}
+/* Vidro com dobras de envelope e selo em CSS; nenhuma nova ação ou carta. */
+#cartas .envelope,#abra-quando .envelope-botao{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ overflow:hidden;min-width:0;min-height:126px;max-width:100%;gap:9px;padding:21px 12px;
+ color:var(--cantinho-ink);text-align:center;white-space:normal;overflow-wrap:anywhere;
+ border:1px solid #84add8;border-radius:18px;
+ background:linear-gradient(145deg,#f0f7ff,#bad4ef 55%,#e3effc);
+ box-shadow:0 15px 30px #254a7d2a,inset 0 1px 0 #fff;
+}
+#cartas .envelope{width:min(100%,430px);margin:0 auto 20px;min-height:188px}
+#cartas .envelope::before,#abra-quando .envelope-botao::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+ background:
+ linear-gradient(145deg,transparent 49.2%,#739fca65 49.6%,#e6f3ff8c 50.5%,transparent 51%) bottom left/50% 100% no-repeat,
+ linear-gradient(215deg,transparent 49.2%,#739fca65 49.6%,#e6f3ff8c 50.5%,transparent 51%) bottom right/50% 100% no-repeat,
+ linear-gradient(150deg,#e9f5ffb8,#a8c8e8a3);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+#cartas .envelope::after,#abra-quando .envelope-botao::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:62%;
+ background:linear-gradient(155deg,#f2f9ffe0,#a8c5e7ac);clip-path:polygon(0 0,100% 0,50% 100%);
+}
+#cartas .envelope-coracao,#abra-quando .envelope-botao>span{
+ min-width:44px;min-height:44px;display:grid;place-items:center;padding:7px;
+ border-radius:50%;border:1px solid #e4f2ff;
+ color:#1b416e;background:radial-gradient(circle at 32% 20%,#fff,#b9d4f2 52%,#779ec9);
+ box-shadow:0 5px 10px #29538150,inset 0 1px 0 #fff;
+}
+#cartas #abrirCarta,#surpresa #botao-surpresa{
+ position:relative;min-height:44px;max-width:100%;padding:12px 18px;white-space:normal;overflow-wrap:anywhere;
+ border:1px solid #8cbee9;border-radius:16px;color:#fff;cursor:pointer;
+ background:linear-gradient(145deg,#244e84,#346da7);
+ box-shadow:0 9px 22px #1c447b38,inset 0 1px 0 #fff4;
+}
+#abra-quando .envelopes-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:950px;margin:0 auto;
+}
+#abra-quando .envelope-botao{width:100%;cursor:pointer}
+#abra-quando .mensagem-envelope{
+ max-width:950px;margin:18px auto 0;border-radius:19px;padding:15px;color:var(--cantinho-ink);
+ overflow-wrap:anywhere;
+}
+#abra-quando .mensagem-envelope:not(.mostrar){display:none}
+#abra-quando .mensagem-envelope.mostrar{display:block}
+#cartas #abrirCarta:focus-visible,#abra-quando .envelope-botao:focus-visible,#surpresa #botao-surpresa:focus-visible{
+ outline:3px solid #254e82;outline-offset:3px
+}
+@media(min-width:769px) and (hover:hover){
+ #abra-quando .envelope-botao:hover{border-color:#477bab;box-shadow:0 15px 30px #254a7d49}
+}
+@media(max-width:600px){
+ #abra-quando .envelopes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #galeria .galeria-grid{gap:15px}
+}
+@media(max-width:420px){
+ body.gato-ativo #abra-quando .envelopes-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:360px) and (max-width:599px){
+ /* Same cat size, but reserve only the real width + safe edge + breathing room. */
+ body.gato-ativo #conteudo>:is(#timeline,#galeria,#cartas,#abra-quando,#surpresa){
+  padding-inline-end:calc(clamp(112px,33vw,132px) + max(4px,env(safe-area-inset-right)) + 6px);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #galeria .foto,#galeria .foto img,#timeline .timeline-conteudo,#abra-quando .envelope-botao{
+  transition:none!important;transform:none!important;
+ }
+ #galeria .foto{opacity:1!important}
+}
