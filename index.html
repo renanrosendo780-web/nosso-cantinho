@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="constelacao.css?v=26">
     <link rel="stylesheet" href="timeline-mobile.css?v=27">
     <link rel="stylesheet" href="timeline-trilho.css?v=28">
+    <link rel="stylesheet" href="livro.css?v=29">
 </head>
 
 <body>
@@ -148,6 +149,7 @@
 
                 <a href="#surpresa">Surpresa</a>
                 <a href="#nossa-musica">Música</a>
+                <a href="#livro" id="livro-menu">Livro</a>
 
             </nav>
 
@@ -2494,6 +2496,55 @@ Com amor"
 
         </section>
 
+
+        <!-- LIVRO V29: INÍCIO -->
+        <div class="livro-ponte">
+            <p class="livro-kicker">Nossa história continua</p>
+            <p>Ainda tem muita coisa nossa pra guardar.</p>
+            <button class="livro-button" id="livro-proxima" type="button">Próxima página <span aria-hidden="true">→</span></button>
+        </div>
+        <section id="livro" class="livro-secao" aria-labelledby="livro-titulo">
+            <div class="livro-shell">
+                <p class="livro-kicker">Meu livro pra você · 01</p>
+                <h2 id="livro-titulo" tabindex="-1">A gente, em páginas.</h2>
+                <p class="livro-subtitulo">Não é só um site. É um cantinho pra guardar o que é nosso.</p>
+                <div class="livro-margin-note" aria-hidden="true">feito pra você ♡</div>
+                <div id="livro-indice">
+                    <div class="livro-spread">
+                        <article class="livro-page">
+                            <p class="livro-page-num">01 / O começo</p>
+                            <figure class="livro-polaroid livro-polaroid-1"><span class="livro-tape" aria-hidden="true"></span><img class="livro-page-img" src="restaurante.jpeg" alt="Uma lembrança do início da nossa história" loading="lazy" width="1600" height="1200"><figcaption>nós dois ♡</figcaption></figure>
+                            <h3>Nosso Cantinho</h3>
+                            <p>As nossas primeiras fotos, cartas e momentos. Foi aqui que esse cantinho começou.</p>
+                            <a href="#historia" class="livro-button" id="livro-rever">Rever a história ↗</a>
+                        </article>
+                        <article class="livro-page">
+                            <p class="livro-page-num">02 / As flores</p>
+                            <figure class="livro-polaroid livro-polaroid-2"><span class="livro-tape" aria-hidden="true"></span><div class="livro-enquadramento"><img class="livro-page-img buque-capa" src="primeiro-buque.jpg" alt="Primeiro buquê com girassol, flores azuis e laço azul" loading="lazy" width="690" height="1536"></div><figcaption>o primeiro buquê</figcaption></figure>
+                            <h3>O primeiro de muitos</h3>
+                            <p>Uma lembrança do seu aniversário, que eu quero guardar aqui.</p>
+                            <button class="livro-button" type="button" id="livro-abrir-2">Abrir capítulo →</button>
+                        </article>
+                    </div>
+                    <p class="livro-page-count">01 &nbsp; ✦ &nbsp; 02</p>
+                </div>
+                <article id="livro-leitura" class="livro-reader" hidden>
+                    <button id="livro-voltar" class="livro-button" type="button">← Voltar ao livro</button>
+                    <p class="livro-kicker">02 / depois do seu aniversário</p>
+                    <h3 id="livro-capitulo-titulo" tabindex="-1">O primeiro de muitos</h3>
+                    <div class="livro-folha-leitura">
+                        <span class="livro-folha-fita" aria-hidden="true"></span>
+                        <figure class="livro-photo"><span class="livro-tape" aria-hidden="true"></span>
+                        <div class="livro-enquadramento"><img src="primeiro-buque.jpg" alt="Buquê com girassol e flores claras e azuis, diante de um céu estrelado" loading="lazy" width="690" height="1536"></div>
+                        <figcaption class="livro-photo-caption">o primeiro, mas não o último. <a class="livro-foto-inteira" href="primeiro-buque.jpg" target="_blank" rel="noopener">Ver foto inteira ↗</a></figcaption>
+                    </figure>
+                    <div class="livro-texto"><p>Seu aniversário já tinha passado quando você tirou essa foto. Foi o primeiro buquê que te dei.</p><p>E já fica sabendo: esse foi só o primeiro de muitos. Ainda vou te dar muitas flores e muitos motivos pra sorrir.</p><p class="livro-assinatura">Com amor, Renan ♡</p></div>
+                    </div>
+                    <p class="livro-next-label">continua…</p>
+                </article>
+            </div>
+        </section>
+        <!-- LIVRO V29: FIM -->
     </main>
 
 
@@ -2567,6 +2618,7 @@ Com amor"
     <script src="spotify-player.js"></script>
     <script src="gato-arte.js?v=24"></script>
     <script src="gato.js?v=28"></script>
+    <script src="livro.js?v=29"></script>
 
 </body>
 
