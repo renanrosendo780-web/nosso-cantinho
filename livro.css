@@ -219,3 +219,19 @@
 .livro-reader-7 .livro-fotos-mini{grid-template-columns:minmax(0,132px);justify-content:center}
 
 
+
+/* Capítulo 08: rabiscos desenhados conforme a rolagem. */
+.livro-reader-8.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:calc(1 - var(--rabisco-progresso,0))}
+.livro-reader-8.livro-rabiscos-ativos .livro-cena-foto{opacity:var(--foto-opacidade,1);transform:translateY(calc((1 - var(--foto-opacidade,1)) * 12px))}
+@media(prefers-reduced-motion:reduce){.livro-reader-8.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:0!important}.livro-reader-8.livro-rabiscos-ativos .livro-cena-foto{opacity:1!important;transform:none!important}}
+
+
+.livro-reader-8 .livro-fotos-mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Capítulo 09: rabiscos desenhados conforme a rolagem. */
+.livro-reader-9.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:calc(1 - var(--rabisco-progresso,0))}
+.livro-reader-9.livro-rabiscos-ativos .livro-cena-foto{opacity:var(--foto-opacidade,1);transform:translateY(calc((1 - var(--foto-opacidade,1)) * 12px))}
+@media(prefers-reduced-motion:reduce){.livro-reader-9.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:0!important}.livro-reader-9.livro-rabiscos-ativos .livro-cena-foto{opacity:1!important;transform:none!important}}
+
+
+.livro-reader-9 .livro-fotos-mini{grid-template-columns:repeat(4,minmax(0,1fr))}
