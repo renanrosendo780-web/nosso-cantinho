@@ -1,0 +1,58 @@
+/* 2.8: cards amplos exclusivamente quando o trilho cabe na tela. */
+@media(max-width:899px) and (min-height:480px){
+ body.gato-trilho-disponivel #conteudo>#timeline{
+  padding-inline:12px;
+  padding-bottom:calc(clamp(112px,33vw,132px) + 96px);
+ }
+ body.gato-trilho-disponivel #timeline .timeline-container{
+  padding:24px 10px 14px 8px;
+ }
+ body.gato-trilho-disponivel #timeline .timeline-item{
+  gap:9px;margin-bottom:25px;padding-left:36px;
+ }
+ body.gato-trilho-disponivel #timeline .timeline-data{
+  padding:4px 11px;font-size:14px;
+ }
+ body.gato-trilho-disponivel #timeline .timeline-conteudo{
+  padding:15px 13px;border-radius:18px;
+ }
+ body.gato-trilho-disponivel #timeline .timeline-conteudo h3{
+  font-size:21px;line-height:1.32;margin-bottom:8px;
+ }
+ body.gato-trilho-disponivel #timeline .timeline-conteudo p{
+  font-size:17px;line-height:1.58;
+ }
+ /* A continuous background fade, not a box around the animal. */
+ body.gato-trilho-ativo::after{
+  content:"";position:fixed;left:0;right:0;
+  top:var(--gato-trilho-top);height:var(--gato-trilho-height);
+  z-index:960;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 0,#d4e6f8 17%,#c2dcf4 100%);
+ }
+}
+#cantinho-gato[data-pose="run"][data-facing="right"] :is(.gato-ascii,.gato-fallback){scale:-1 1}
+/* The art remains ASCII; subtle inner transforms don't alter its travel path. */
+#cantinho-gato .gato-ascii,#cantinho-gato .gato-fallback{transform-origin:50% 84%}
+#cantinho-gato[data-pose="stretch"] :is(.gato-ascii,.gato-fallback){
+ animation:gato-esticar 1.8s ease-in-out both;
+}
+#cantinho-gato[data-pose="nap"] :is(.gato-ascii,.gato-fallback){
+ animation:gato-cochilar 2.2s ease-in-out infinite;
+}
+#cantinho-gato[data-pose="nap"]::after{
+ content:"z z";position:absolute;right:7%;top:1%;color:#52769b;
+ font:700 12px/1 ui-monospace,monospace;pointer-events:none;
+ animation:gato-soninho 2.2s ease-in-out infinite;
+}
+#cantinho-gato[data-pose="pet"] :is(.gato-ascii,.gato-fallback){
+ animation:gato-carinho .55s ease-in-out both;
+}
+#cantinho-gato[data-pose="pet"]::after{animation:gato-coracao .95s ease-out both}
+@keyframes gato-esticar{0%,100%{transform:scale(1)}45%{transform:scale(1.085,.91) rotate(-3deg)}}
+@keyframes gato-cochilar{0%,100%{transform:scale(1,.96)}50%{transform:scale(1.025,.99)}}
+@keyframes gato-soninho{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes gato-carinho{0%,100%{transform:scale(1)}35%{transform:translateY(-5px) scale(.99,1.035)}65%{transform:scale(1.025,.98)}}
+@keyframes gato-coracao{0%{opacity:.4;transform:translateY(3px) scale(.7)}45%{opacity:1;transform:translateY(-5px) scale(1.1)}100%{opacity:0;transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){
+ #cantinho-gato :is(.gato-ascii,.gato-fallback),#cantinho-gato::after{animation:none!important}
+}
