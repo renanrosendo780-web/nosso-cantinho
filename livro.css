@@ -154,3 +154,39 @@
 .livro-secao .livro-polaroid .livro-enquadramento img,
 .livro-secao .livro-folha-leitura .livro-photo .livro-enquadramento img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .livro-secao .livro-folha-leitura .livro-photo{max-width:520px;width:100%;margin-inline:auto}
+
+/* Capítulo 03: folha contínua e desenhos de caneta ao rolar. */
+.livro-spread-extra{grid-template-columns:minmax(0,1fr);max-width:410px;margin-top:32px}
+.livro-spread-extra::after{display:none}
+.livro-spread-extra .livro-page{border-radius:5px}
+.livro-reader .livro-next-chapter{display:inline-flex;margin-top:28px}
+.livro-folha-dia{padding-top:24px}
+.livro-cena{position:relative;margin:0 0 30px;padding:0 0 28px;border-bottom:1px dashed #93a0aa66}
+.livro-cena:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.livro-rabisco{display:block;max-width:210px;width:75%;height:auto;margin:0 auto 18px;color:#365d86;transform:rotate(-2deg);filter:none}
+.livro-rabisco .rabisco-acento{stroke:#b96a67}
+.livro-rabisco path{stroke-dasharray:1;stroke-dashoffset:0}
+.livro-reader-3.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:calc(1 - var(--rabisco-progresso,0))}
+.livro-cena .livro-cena-foto{width:100%;transform:none;margin:8px auto 25px;padding:7px 7px 9px}
+.livro-cena .livro-cena-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+.livro-cena .livro-cena-foto figcaption{font-size:21px}
+.livro-cena .livro-texto{font-size:17px;line-height:31px}
+.livro-cena .livro-texto p{margin:0 0 12px}
+.livro-reader-3.livro-rabiscos-ativos .livro-cena-foto{opacity:var(--foto-opacidade,1);transform:translateY(calc((1 - var(--foto-opacidade,1)) * 12px))}
+@media(prefers-reduced-motion:reduce){.livro-reader-3.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:0!important}.livro-reader-3.livro-rabiscos-ativos .livro-cena-foto{opacity:1!important;transform:none!important}}
+
+/* Data e miniaturas no alto; gesto lateral, rolagem vertical livre. */
+#livro{touch-action:pan-y}
+.livro-data-capitulo{font-family:var(--livro-hand,Georgia);font-size:17px!important;color:#536d88!important;margin:0 0 12px!important}
+.livro-fotos-cabecalho{max-width:520px;margin:0 auto 24px;padding:17px 15px 11px;background:#ecdfcb;border:1px solid #c3b498;box-shadow:3px 5px 0 #8e8479;border-radius:3px}
+.livro-fotos-mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.livro-fotos-mini button{display:block;min-width:0;width:100%;min-height:44px;padding:3px;border:1px solid #c6b69d;background:#fffdf3;cursor:pointer;border-radius:2px}
+.livro-fotos-mini img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;height:auto}
+.livro-fotos-mini button:focus-visible,.livro-cena:focus-visible{outline:3px solid #346faa;outline-offset:3px}
+.livro-instrucao-gesto{font:400 14px/1.55 var(--livro-hand,Georgia);color:#dfd7c7;margin:5px 0 14px}
+.livro-fotos-cabecalho .livro-instrucao-gesto{color:#516c85;margin:8px 0 3px}
+.livro-cena{scroll-margin-top:90px}
+#livro.livro-puxando .livro-folha-leitura,#livro.livro-puxando #livro-indice{transform:perspective(1100px) rotateY(var(--livro-puxar,0deg));transform-origin:var(--livro-eixo,50%) center;transition:none;will-change:transform}
+.livro-turn-in{animation:livro-folha-virando .68s cubic-bezier(.2,.75,.25,1) both;transform-origin:left center}
+@keyframes livro-folha-virando{0%{transform:perspective(1200px) rotateY(-36deg) translateX(12px);opacity:.16}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#livro.livro-puxando .livro-folha-leitura,#livro.livro-puxando #livro-indice{transform:none!important}.livro-turn-in{animation:none!important}}
