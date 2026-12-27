@@ -190,3 +190,15 @@
 .livro-turn-in{animation:livro-folha-virando .68s cubic-bezier(.2,.75,.25,1) both;transform-origin:left center}
 @keyframes livro-folha-virando{0%{transform:perspective(1200px) rotateY(-36deg) translateX(12px);opacity:.16}100%{transform:perspective(1200px) rotateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#livro.livro-puxando .livro-folha-leitura,#livro.livro-puxando #livro-indice{transform:none!important}.livro-turn-in{animation:none!important}}
+
+/* Natal: mesmo caderno, rabiscos afetivos. */
+.livro-reader-4.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:calc(1 - var(--rabisco-progresso,0))}
+.livro-reader-4.livro-rabiscos-ativos .livro-cena-foto{opacity:var(--foto-opacidade,1);transform:translateY(calc((1 - var(--foto-opacidade,1)) * 12px))}
+@media(prefers-reduced-motion:reduce){.livro-reader-4.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:0!important}.livro-reader-4.livro-rabiscos-ativos .livro-cena-foto{opacity:1!important;transform:none!important}}
+
+/* 18 de setembro: mesma folha e rabiscos desenhados no percurso. */
+.livro-reader-5.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:calc(1 - var(--rabisco-progresso,0))}
+.livro-reader-5.livro-rabiscos-ativos .livro-cena-foto{opacity:var(--foto-opacidade,1);transform:translateY(calc((1 - var(--foto-opacidade,1)) * 12px))}
+@media(prefers-reduced-motion:reduce){.livro-reader-5.livro-rabiscos-ativos .livro-rabisco path{stroke-dashoffset:0!important}.livro-reader-5.livro-rabiscos-ativos .livro-cena-foto{opacity:1!important;transform:none!important}}
+
+.livro-reader-5 .livro-fotos-mini{grid-template-columns:repeat(3,minmax(0,1fr))}
