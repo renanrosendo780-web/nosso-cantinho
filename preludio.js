@@ -1,13 +1,13 @@
 (function(){'use strict';
-const nav=document.querySelector('.cabecalho nav');
+const nav=document.getElementById('memorias-nav');
 if(!nav||document.getElementById('cp-dialog')||!window.CantinhoPrelude||!window.CantinhoArt)return;
 const dialog=document.createElement('dialog');dialog.id='cp-dialog';dialog.setAttribute('aria-labelledby','cp-title');
 dialog.innerHTML=`
-<header class="cp-top"><span class="cp-brand"><span aria-hidden="true">✧</span> NOSSO CANTINHO <b>·</b> CINEMA</span><button class="cp-close" type="button" aria-label="Fechar prelúdio"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+<header class="cp-top"><span class="cp-brand"><span aria-hidden="true">✧</span> NOSSO CANTINHO <b>·</b> CINEMA</span><button class="cp-close" type="button" aria-label="Fechar surpresa"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
 <div class="cp-body">
 <section id="cp-lock">
  <div class="cp-lock-glow" aria-hidden="true">✧</div><span class="cp-kicker">UMA SURPRESA PARA VOCÊ</span>
- <h2 id="cp-title">Prelúdio secreto</h2><p>Uma pequena palavra abre uma noite que preparei para nós.</p>
+ <h2 id="cp-title">Surpresa secreta</h2><p>Uma pequena palavra abre uma noite que preparei para nós.</p>
  <form id="cp-form"><label for="cp-code">Palavra secreta</label><input id="cp-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16"><button class="cp-primary" type="submit">Descobrir a surpresa <span aria-hidden="true">→</span></button><p id="cp-error" role="status"></p></form>
 </section>
 <section id="cp-story" hidden aria-labelledby="cp-story-title">
@@ -40,7 +40,7 @@ document.body.append(dialog);
 const q=s=>dialog.querySelector(s),state=CantinhoPrelude.flow(),film=q('#cp-film'),media=CantinhoPrelude.mediaController(film,q('#cp-captions')),art=CantinhoArt.create(q('#cp-stage'));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),status=q('#cp-media-status'),retry=q('#cp-media-retry');
 function link(id,text){let a=document.createElement('a');a.href='#'+id;a.id=id;a.textContent=text;nav.append(a);return a}
-const pre=link('cp-prelude','Prelúdio secreto'),cine=link('cp-cinema','Cinema');cine.hidden=true;
+const pre=link('cp-prelude','Surpresa secreta'),cine=link('cp-cinema','Cinema');cine.hidden=true;
 let opener=null,audience=false,phase='',elapsed=0,last=0,raf=0,lastDraw=0,expanded=false;
 const story={
  tree:['01 / 04','A noite começa aqui.','Uma estrela está chegando.','A árvore está sendo criada, letra por letra.','Árvore de Natal em formação'],
@@ -87,6 +87,7 @@ for(const a of [pre,cine])a.addEventListener('click',e=>{e.preventDefault();e.st
 q('.cp-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{stopFrame();syncMedia();dialog.classList.remove('cp-expanded');expanded=false;opener?.focus({preventScroll:true})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrame();else startFrame();syncMedia()});
+document.addEventListener('memorias-view-change',e=>{if(e.detail?.view!=='continuation'&&dialog.open){dialog.close();stopFrame();syncMedia()}});
 q('#cp-form').addEventListener('submit',e=>{e.preventDefault();const ok=CantinhoPrelude.valid(q('#cp-code').value);if(!ok){q('#cp-error').textContent='Quase! Tente outra vez.';return}q('#cp-error').textContent='';q('#cp-code').value='';q('#cp-code').blur();send('unlock','BELOA');q('.cp-close').focus({preventScroll:true})});
 q('#cp-gift').addEventListener('click',()=>send('gift'));
 q('#cp-bouquet').addEventListener('click',()=>send('bouquet'));

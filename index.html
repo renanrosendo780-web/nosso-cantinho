@@ -27,7 +27,14 @@
     <link rel="stylesheet" href="timeline-mobile.css?v=27">
     <link rel="stylesheet" href="timeline-trilho.css?v=28">
     <link rel="stylesheet" href="livro.css?v=36">
+    <link rel="stylesheet" href="memorias.css?v=39">
     <link rel="stylesheet" href="preludio.css?v=38">
+    <link rel="stylesheet" href="bilhetes.css?v=39">
+    <link rel="stylesheet" href="extras.css?v=39">
+    <link rel="stylesheet" href="museum.css?v=39">
+    <link rel="stylesheet" href="jornal.css?v=39">
+    <link rel="stylesheet" href="animacoes.css?v=39">
+    <link rel="stylesheet" href="cabine.css?v=39">
 </head>
 
 <body>
@@ -2504,22 +2511,56 @@ Com amor"
             <p>Ainda tem muita coisa nossa pra guardar.</p>
             <button class="livro-button" id="livro-proxima" type="button">Próxima página <span aria-hidden="true">→</span></button>
         </div>
-        <section id="livro" class="livro-secao" aria-labelledby="livro-titulo">
+        <section id="livro" class="livro-secao" aria-labelledby="livro-titulo" hidden>
             <div class="livro-shell">
-                <p class="livro-kicker">Meu livro pra você</p>
-                <h2 id="livro-titulo" tabindex="-1">A gente, em páginas.</h2>
-                <p class="livro-subtitulo">Não é só um site. É um cantinho pra guardar o que é nosso.</p>
-                <div class="livro-margin-note" aria-hidden="true">feito pra você ♡</div>
-                <div id="livro-indice">
-<div class="livro-spread livro-colecao">
-<article class="livro-page"><p class="livro-page-num">Capítulo 01</p><p class="livro-data-capitulo">Após seu aniversário</p><figure class="livro-polaroid livro-polaroid-2"><span class="livro-tape" aria-hidden="true"></span><div class="livro-enquadramento"><img class="livro-page-img buque-capa" src="primeiro-buque.jpg" alt="O primeiro buquê de flores" loading="lazy" width="690" height="1536"></div><figcaption>o primeiro buquê ♡</figcaption></figure><h3>O primeiro de muitos</h3><p>Uma flor, um começo e a promessa de tantas outras.</p><button class="livro-button" type="button" id="livro-abrir-2">Abrir capítulo 01 →</button></article>
-<article class="livro-page"><p class="livro-page-num">Capítulo 02</p><p class="livro-data-capitulo">Setembro a dezembro de 2026</p><figure class="livro-polaroid livro-polaroid-1"><span class="livro-tape" aria-hidden="true"></span><img class="livro-page-img" src="lembranca-10-2.jpg" alt="Nós dois juntos" loading="lazy" width="1152" height="864"><figcaption>dias que eu guardo comigo</figcaption></figure><h3>Pedacinhos da nossa vida</h3><p>Oito lembranças, entre dias difíceis, risadas, passeios e um Natal especial.</p><button class="livro-button" type="button" id="livro-abrir-3">Abrir capítulo 02 →</button></article>
+
+<div id="memorias-capa" class="memorias-capa">
+  <p class="livro-kicker">UM LIVRO SÓ NOSSO</p>
+  <button id="memorias-abrir" class="memorias-livro-fechado" type="button" aria-label="Abrir o livro Nossas memórias">
+    <span class="memorias-lombada" aria-hidden="true"></span>
+    <span class="memorias-moldura" aria-hidden="true"></span>
+    <span class="memorias-capa-frase">NOSSO CANTINHO</span>
+    <span class="memorias-capa-coracao" aria-hidden="true">♡</span>
+    <span class="memorias-capa-titulo" id="memorias-capa-titulo">Nossas<br>memórias</span>
+    <span class="memorias-capa-legenda">em cada página, um pedacinho de nós</span>
+    <span class="memorias-capa-fita" aria-hidden="true"></span>
+  </button>
+  <p class="memorias-toque">Toque na capa para abrir o livro <span aria-hidden="true">↗</span></p>
 </div>
-<p class="livro-page-count">01 &nbsp; ♡ &nbsp; 02</p><a href="#historia" class="livro-rever-original" id="livro-rever">↖ Rever o começo da nossa história</a>
+<div id="livro-indice" hidden>
+  <p class="livro-kicker">NOSSO ÁLBUM</p>
+  <h2 id="livro-titulo" tabindex="-1">Nossas memórias</h2>
+  <p class="livro-subtitulo">Escolha por onde quer começar.</p>
+  <div class="memorias-spread" aria-label="As duas partes da nossa história">
+    <button id="memorias-original" class="memorias-pagina memorias-pagina-esq" type="button">
+      <span class="memorias-num">01</span>
+      <span class="memorias-polaroid"><span class="memorias-fita" aria-hidden="true"></span><span class="memorias-foto"><img src="restaurante.jpeg" alt="Primeira foto da nossa história" width="1600" height="1200" loading="lazy"></span><span class="memorias-legenda">Até seu aniversário</span></span>
+      <span class="memorias-ler">Abrir primeira parte →</span>
+    </button>
+    <button id="memorias-novo" class="memorias-pagina memorias-pagina-dir" type="button">
+      <span class="memorias-num">02</span>
+      <span class="memorias-polaroid"><span class="memorias-fita" aria-hidden="true"></span><span class="memorias-foto"><img src="primeiro-buque.jpg" alt="Foto do primeiro buquê" width="690" height="1536" loading="lazy"></span><span class="memorias-legenda">Um novo começo</span></span>
+      <span class="memorias-ler">Abrir segunda parte →</span>
+    </button>
+  </div>
+  <p class="memorias-paginas">01 &ensp; ♡ &ensp; 02</p>
+  <button id="memorias-fechar" type="button" class="memorias-link">← Fechar livro</button>
 </div>
+<header id="memorias-segunda" class="memorias-segunda" hidden>
+ <p class="livro-kicker">PARTE 02 · NOSSAS MEMÓRIAS</p>
+ <h2 id="memorias-segunda-titulo" tabindex="-1">Um novo começo</h2>
+ <p>O primeiro buquê foi só o começo. As próximas páginas continuam a nossa história.</p>
+ <button class="memorias-link" id="memorias-voltar" type="button">← Voltar ao livro</button>
+ <nav id="memorias-nav" class="memorias-nav" aria-label="Navegação da segunda parte">
+ <a href="#livro-leitura">Primeiro buquê</a>
+ <a href="#livro-leitura-3">Lembranças</a>
+ <a href="#memorias-extras" id="memorias-extras-menu">Descobertas</a>
+ <a href="#bilhetes" id="bilhetes-menu">Bilhetes</a>
+ </nav>
+</header>
 <article id="livro-leitura" class="livro-reader" hidden>
-                    <button id="livro-voltar" class="livro-button" type="button">← Voltar ao livro</button>
-                    <p class="livro-kicker">01 / depois do seu aniversário</p><p class="livro-instrucao-gesto">Puxe a folha para o lado para virar.</p>
+
+                    <p class="livro-kicker">Depois do seu aniversário</p>
                     <h3 id="livro-capitulo-titulo" tabindex="-1">O primeiro de muitos</h3>
                     <div class="livro-folha-leitura">
                         <span class="livro-folha-fita" aria-hidden="true"></span>
@@ -2529,16 +2570,16 @@ Com amor"
                     </figure>
                     <div class="livro-texto"><p>Seu aniversário já tinha passado quando você tirou essa foto. Foi o primeiro buquê que te dei.</p><p>E já fica sabendo: esse foi só o primeiro de muitos. Ainda vou te dar muitas flores e muitos motivos pra sorrir.</p><p class="livro-assinatura">Com amor, Renan ♡</p></div>
                     </div>
-                    <button class="livro-button livro-next-chapter" id="livro-proximo-3" type="button">Capítulo 02 · nossas lembranças →</button>
+                    <button class="livro-button livro-next-chapter" id="livro-proximo-3" type="button">Continuar pelas nossas lembranças →</button>
                     <p class="livro-next-label">o primeiro de muitos…</p>
                 </article>
 <article id="livro-leitura-3" class="livro-reader livro-unificado" hidden>
-<button id="livro-voltar-3" class="livro-button" type="button">← Voltar ao livro</button>
-<p class="livro-kicker">02 / pedacinhos da nossa vida</p>
+
+<p class="livro-kicker">Pedacinhos da nossa vida</p>
 <h3 id="livro-capitulo-3-titulo" tabindex="-1">Dias que eu guardo comigo.</h3>
-<p class="livro-subtitulo">De setembro a dezembro. Tudo aquilo que a gente viveu, juntinho no mesmo capítulo.</p>
+<p class="livro-subtitulo">De setembro a dezembro. Tudo aquilo que a gente viveu, juntinho na segunda parte.</p>
 <nav class="livro-datas" aria-label="Ir para uma lembrança"><button type="button" class="livro-date-tab" data-livro-dia="dia-03"><b>16</b><span>SET</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-05"><b>18</b><span>SET</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-06"><b>2</b><span>NOV</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-07"><b>19</b><span>NOV</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-08"><b>29</b><span>NOV</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-09"><b>15</b><span>DEZ</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-10"><b>20</b><span>DEZ</span></button><button type="button" class="livro-date-tab" data-livro-dia="dia-04"><b>25</b><span>DEZ</span></button></nav>
-<p class="livro-instrucao-gesto">Role para continuar lendo. Puxe a folha para a direita para voltar ao primeiro capítulo.</p>
+<p class="livro-instrucao-gesto">Role para continuar lendo as lembranças.</p>
 <section class="livro-memoria livro-reader-3" id="dia-03" tabindex="-1" aria-labelledby="dia-titulo-03"><header class="livro-dia-header"><span class="livro-dia-label">✳ &nbsp; 16 de setembro</span><h4 id="dia-titulo-03">Ao seu lado, mesmo nos dias difíceis</h4></header><div class="livro-fotos-cabecalho" aria-label="Fotos da lembrança de 16 de setembro">
                         <p class="livro-data-capitulo"><time datetime="09-16">16 de setembro</time> · 4 fotografias</p>
                         <div class="livro-fotos-mini"><button type="button" data-livro-cena="cena-03-1" aria-label="Ir para a foto 1"><img src="lembranca-03-1.jpg" alt="" width="1152" height="864" loading="lazy"></button><button type="button" data-livro-cena="cena-03-2" aria-label="Ir para a foto 2"><img src="lembranca-03-2.jpg" alt="" width="1152" height="864" loading="lazy"></button><button type="button" data-livro-cena="cena-03-3" aria-label="Ir para a foto 3"><img src="lembranca-03-3.jpg" alt="" width="1152" height="864" loading="lazy"></button><button type="button" data-livro-cena="cena-03-4" aria-label="Ir para a foto 4"><img src="lembranca-03-4.jpg" alt="" width="1152" height="864" loading="lazy"></button></div>
@@ -2615,7 +2656,7 @@ Com amor"
 <svg class="livro-rabisco" aria-hidden="true" viewBox="0 0 240 130" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1"  d="M120 12 L131 42 L164 43 L138 61 L150 94 L120 74 L90 94 L102 61 L76 43 L109 42 Z M43 36 l0 19 m-9 -9 l18 0 M196 75 l0 19 m-9 -9 l18 0 M61 97 l10 10 M179 20 l-8 10"/></svg>
 <figure class="livro-polaroid livro-cena-foto"><span class="livro-tape" aria-hidden="true"></span><img src="lembranca-04-4.jpg" alt="Uma lembrança nossa de Natal" width="1152" height="864" loading="lazy"><figcaption>meu melhor presente</figcaption></figure>
 <div class="livro-texto"><p>Obrigado por ter ido me ver, por ter ficado comigo e por fazer parte da minha vida. Quero guardar esse dia porque, acima de tudo, ele me lembrou de uma coisa: o meu melhor presente de Natal foi ter você ao meu lado. Eu te amo, e espero viver muitos outros Natais com você.</p><p class="livro-assinatura">Com amor, Renan ♡</p></div></div></div></section><p class="livro-next-label">Ainda temos tantas histórias para escrever… ♡</p>
-<button id="livro-fim" class="livro-button" type="button">Voltar à capa ↗</button></article>
+<button id="livro-fim" class="livro-button" type="button">Ler os bilhetes ♡</button></article>
 
 
 
@@ -2624,6 +2665,768 @@ Com amor"
             </div>
         </section>
         <!-- LIVRO V29: FIM -->
+        <section id="memorias-extras" aria-labelledby="extras-titulo" hidden>
+<header class="extras-header"><p class="extras-kicker">PARTE 02 · PEQUENAS DESCOBERTAS</p><h2 class="extras-title" id="extras-titulo">O nosso mundo,<br><em>de outros jeitos.</em></h2><p>Quatro cantinhos para lembrar, imaginar, brincar e ouvir um pedaço do nosso carinho.</p></header>
+<div class="extras-tabs" role="tablist" aria-label="Experiências da segunda parte"><button type="button" class="extras-tab" role="tab" id="extra-tab-museu" aria-controls="museu" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M4 18v-7h16v7M3 10l9-6 9 6M8 12v6M16 12v6"/></svg><strong>Museu de nós dois</strong><small>Objetos de lembrança</small></button><button type="button" class="extras-tab" role="tab" id="extra-tab-jornal" aria-controls="jornal" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h14v18H4zM18 7h3v12a2 2 0 0 1-2 2M7 7h8M7 10h8M7 13h3v4H7zM12 13h3M12 16h3"/></svg><strong>Notícias do futuro</strong><small>Um jornal imaginado</small></button><button type="button" class="extras-tab" role="tab" id="extra-tab-memorias-animadas" aria-controls="memorias-animadas" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM7 5v14M17 5v14M7 12h10M10 9l4 3-4 3"/></svg><strong>Memórias sem foto</strong><small>Pequenas animações</small></button><button type="button" class="extras-tab" role="tab" id="extra-tab-cabine" aria-controls="cabine" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4a3 3 0 0 1-3 3C10 20 4 14 3 6a3 3 0 0 1 4-3z"/></svg><strong>Cabine do amor</strong><small>Mensagens e carinho</small></button></div>
+<div class="extras-panel-wrap"><section id="museu" class="memoria-extra" role="tabpanel" aria-labelledby="extra-tab-museu" tabindex="0">
+  <header class="mu-head">
+    <p class="mu-kicker">COLEÇÃO PARTICULAR · 04 PEÇAS</p>
+    <h2 id="museu-titulo">Museu de nós dois</h2>
+    <p>Há objetos que valem mais pelo que guardam do que pelo que são. Escolha uma peça e gire-a para descobrir a lembrança que ela representa.</p>
+  </header>
+  <div class="mu-museum">
+    <div class="mu-pieces" role="group" aria-label="Escolher uma peça">
+      <button type="button" class="mu-piece" data-mu-choice="bouquet" aria-pressed="true"><span aria-hidden="true">01</span> Primeiro buquê</button>
+      <button type="button" class="mu-piece" data-mu-choice="ticket" aria-pressed="false"><span aria-hidden="true">02</span> Ingresso</button>
+      <button type="button" class="mu-piece" data-mu-choice="show" aria-pressed="false"><span aria-hidden="true">03</span> Microfone</button>
+      <button type="button" class="mu-piece" data-mu-choice="frame" aria-pressed="false"><span aria-hidden="true">04</span> Moldura</button>
+    </div>
+    <div class="mu-display">
+      <div class="mu-stage">
+        <div class="mu-stage-label"><span aria-hidden="true">✧</span> ACERVO DIGITAL <span aria-hidden="true">✧</span></div>
+        <canvas class="mu-canvas" width="640" height="450" tabindex="0" role="img" aria-label="Modelo 3D ilustrativo do primeiro buquê" aria-describedby="museu-instrucao"></canvas>
+        <p class="mu-instruction" id="museu-instrucao">Arraste a peça ou use as setas para girar. As peças são representações artísticas, não os objetos originais.</p>
+        <div class="mu-controls" role="group" aria-label="Rotação do objeto">
+          <button type="button" data-mu-action="left" aria-label="Girar para a esquerda">↶</button>
+          <button type="button" data-mu-action="up" aria-label="Girar para cima">↑</button>
+          <button type="button" data-mu-action="down" aria-label="Girar para baixo">↓</button>
+          <button type="button" data-mu-action="right" aria-label="Girar para a direita">↷</button>
+          <button type="button" data-mu-action="reset" class="mu-reset" aria-label="Repor posição da peça">Repor</button>
+        </div>
+        <p class="mu-fallback" hidden>Seu navegador não conseguiu mostrar o modelo 3D. As lembranças continuam aqui para ler.</p>
+      </div>
+      <div class="mu-placard" aria-live="polite">
+        <article class="mu-story" data-mu-story="bouquet"><p class="mu-date">PEÇA 01 · DEPOIS DO ANIVERSÁRIO</p><h3>O primeiro buquê</h3><p>Foi a primeira vez que te dei flores. Quando olho para aquele buquê, lembro que aquilo era só o começo de tantos outros gestos que ainda quero fazer por você.</p><p class="mu-caption">Um jardim inteiro ainda por plantar. ♡</p></article>
+        <article class="mu-story" data-mu-story="ticket"><p class="mu-date">PEÇA 02 · 02 DE NOVEMBRO</p><h3>Uma sessão especial</h3><p>Naquele dia a gente foi ao cinema. Mesmo quando te estressei um pouquinho, a lembrança que ficou foi boa: eu estava com você, e isso já tornava tudo especial.</p><p class="mu-caption">O melhor lugar é ao seu lado.</p></article>
+        <article class="mu-story" data-mu-story="show"><p class="mu-date">PEÇA 03 · 29 DE NOVEMBRO</p><h3>A noite do show</h3><p>Você queria muito ir àquele show, então a gente foi. Foi divertido, mas a parte que eu mais gostei foi te ver feliz de verdade.</p><p class="mu-caption">A alegria tem o seu sorriso.</p></article>
+        <article class="mu-story" data-mu-story="frame"><p class="mu-date">PEÇA 04 · 20 DE DEZEMBRO</p><h3>Um dia para guardar</h3><p>Fomos à exposição, depois ao shopping e terminamos o dia no rodízio. A moldura representa um dia inteiro de coisas simples que se tornaram incríveis só porque a gente estava junto.</p><p class="mu-caption">Queria poder emoldurar esse dia.</p></article>
+      </div>
+    </div>
+    <noscript><p class="mu-noscript">Você pode ler todas as quatro lembranças acima. Ative JavaScript se quiser girar os modelos.</p></noscript>
+  </div>
+</section>
+<section id="jornal" class="memoria-extra jornal-secao" role="tabpanel" aria-labelledby="extra-tab-jornal" tabindex="0" hidden>
+  <div class="jornal-folha">
+    <header class="jornal-cabecalho">
+      <p class="jornal-edicao"><span>EDIÇÃO ESPECIAL · Nº 01</span><span>DE UM DIA QUE AINDA NÃO CHEGOU</span></p>
+      <h2 id="jornal-titulo">Notícias do futuro</h2>
+      <p class="jornal-subtitulo">O jornal das coisas que ainda podemos viver.</p>
+      <p class="jornal-ficcao">Uma brincadeira de imaginação: todas as notícias abaixo são fictícias, não acontecimentos nem promessas.</p>
+    </header>
+    <div class="jornal-principal">
+      <article class="jornal-manchete" aria-labelledby="jornal-noticia1">
+        <p class="jornal-categoria">MANCHETE · COTIDIANO</p>
+        <h3 id="jornal-noticia1">Dois leitores inauguram a menor biblioteca do mundo</h3>
+        <p class="jornal-chamada">O acervo? Um álbum de lembranças, novos cadernos e espaço para todas as histórias que ainda não aconteceram.</p>
+        <figure class="jornal-ilustracao">
+          <svg viewBox="0 0 360 180" role="img" aria-labelledby="jornal-svg-titulo" xmlns="http://www.w3.org/2000/svg">
+            <title id="jornal-svg-titulo">Desenho editorial de cadernos, fotografias e duas xícaras sobre uma mesa</title>
+            <defs>
+              <pattern id="jornal-hachura" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 0v7" stroke="#6684a1" stroke-width=".7" opacity=".38"/></pattern>
+            </defs>
+            <rect width="360" height="180" fill="#e8e0cc"/>
+            <rect x="204" y="14" width="127" height="104" rx="3" fill="#d2dfdf" stroke="#2e4f76" stroke-width="2"/>
+            <path d="M268 15v102m-63-51h126" stroke="#2e4f76" stroke-width="3"/>
+            <circle cx="304" cy="40" r="12" fill="#d7b97d"/>
+            <path d="m207 103 37-37 45 36 40-23v37H207z" fill="#9eb3bb"/>
+            <path d="M0 133h360v47H0z" fill="#b9c6ca" stroke="#718a9a" stroke-width="2"/>
+            <path d="M9 151h343M18 172h336" stroke="#8299a5" opacity=".6"/>
+            <path d="M40 71 124 45l43 96-82 25z" fill="#e0c391" stroke="#203f65" stroke-width="2"/>
+            <path d="m35 67 83-24 43 96-84 27z" fill="#f8efd9" stroke="#203f65" stroke-width="2"/>
+            <path d="m67 72 45-13 19 43-44 13z" fill="#9aafc1" stroke="#2b4c72"/>
+            <path d="m87 98 12-21 19 14 10-8 6 17-44 13z" fill="#54728e"/>
+            <path d="M64 125l70-20m-65 31 64-18m-59 29 47-13" stroke="#4e6380" stroke-width="2" opacity=".5"/>
+            <path d="m131 54 71 1 1 83-77 3z" fill="#264f78" stroke="#173451" stroke-width="2"/>
+            <path d="M136 60h59v73h-59z" fill="none" stroke="#d8bd85"/>
+            <path d="M166 80c-12-15-28 1 0 17 26-16 12-32 0-17z" fill="#e4cca0"/>
+            <path d="M148 111h37m-29 6h20" stroke="#ead6ad" opacity=".8"/>
+            <ellipse cx="233" cy="148" rx="32" ry="8" fill="#9aaeb9"/>
+            <path d="M212 121h41l-3 26q-18 11-35-1z" fill="#f4efe2" stroke="#284b73" stroke-width="2"/>
+            <path d="M253 126q18-2 16 10-1 12-17 9" fill="none" stroke="#284b73" stroke-width="3"/>
+            <ellipse cx="232" cy="121" rx="20" ry="5" fill="#9e7953" stroke="#284b73" stroke-width="1.5"/>
+            <ellipse cx="302" cy="156" rx="31" ry="7" fill="#9aaeb9"/>
+            <path d="M281 130h41l-3 26q-18 11-35-1z" fill="#b9cddb" stroke="#284b73" stroke-width="2"/>
+            <path d="M321 136q18-2 16 10-1 12-17 9" fill="none" stroke="#284b73" stroke-width="3"/>
+            <ellipse cx="302" cy="130" rx="20" ry="5" fill="#997c5b" stroke="#284b73" stroke-width="1.5"/>
+            <path d="M228 114q9-10 1-18m12 17q7-7 1-17m54 26q7-9 0-16" fill="none" stroke="#6a8298" stroke-width="1.5" stroke-linecap="round"/>
+            <rect width="360" height="180" fill="url(#jornal-hachura)" opacity=".24"/>
+          </svg>
+          <figcaption>ILUSTRAÇÃO DA REDAÇÃO · Um cantinho que só existe na imaginação.</figcaption>
+        </figure>
+        <details class="jornal-materia">
+          <summary>Leia a notícia <span aria-hidden="true" class="jornal-sinal"></span></summary>
+          <div class="jornal-texto">
+            <p>Na nossa reportagem inventada, duas pessoas resolvem montar uma estante só para guardar as lembranças que mais gostam. A inauguração não tem discurso nem lista de convidados. Tem duas canecas, um caderno aberto e aquela vontade de contar tudo de novo.</p>
+            <p>O melhor do acervo seria justamente o que falta: páginas reservadas para passeios, conversas e pequenos dias comuns que ainda podem virar história.</p>
+          </div>
+        </details>
+      </article>
+      <aside class="jornal-coluna" aria-label="Dois destaques da edição">
+        <p class="jornal-coluna-titulo">Da redação</p>
+        <article aria-labelledby="jornal-noticia2">
+          <p class="jornal-categoria">CULTURA</p>
+          <h3 id="jornal-noticia2">Escolher o filme vira a sessão principal</h3>
+          <p class="jornal-chamada">O festival imaginário exibe quarenta trailers antes de finalmente começar.</p>
+          <details class="jornal-materia">
+            <summary>Leia a notícia <span aria-hidden="true" class="jornal-sinal"></span></summary>
+            <div class="jornal-texto"><p>Na programação, está previsto um drama, uma comédia e um filme que ninguém consegue lembrar o nome. O verdadeiro espetáculo acontece antes dos créditos: a discussão sobre o que assistir, a negociação da última pipoca e a risada quando o controle remoto some.</p></div>
+          </details>
+        </article>
+        <article aria-labelledby="jornal-noticia3">
+          <p class="jornal-categoria">VIAGEM</p>
+          <h3 id="jornal-noticia3">Expedição de domingo termina em um lugar inesperado</h3>
+          <p class="jornal-chamada">O roteiro seria simples; as melhores descobertas, nem tanto.</p>
+          <details class="jornal-materia">
+            <summary>Leia a notícia <span aria-hidden="true" class="jornal-sinal"></span></summary>
+            <div class="jornal-texto"><p>Em um futuro possível, sairíamos sem pressa para descobrir uma rua diferente. Talvez um café escondido, talvez uma praça bonita. O destino da reportagem é desconhecido; a ideia é guardar o dia sem precisar de uma atração espetacular.</p></div>
+          </details>
+        </article>
+      </aside>
+    </div>
+    <div class="jornal-faixa"><span>OUTRAS HISTÓRIAS POSSÍVEIS</span><span>♡</span></div>
+    <div class="jornal-grelha">
+      <article aria-labelledby="jornal-noticia4">
+        <p class="jornal-categoria">GASTRONOMIA</p>
+        <h3 id="jornal-noticia4">Restaurante da casa lança um cardápio de um prato só</h3>
+        <p class="jornal-chamada">A cozinha improvisada decide que a sobremesa é obrigatória.</p>
+        <details class="jornal-materia">
+          <summary>Leia a notícia <span aria-hidden="true" class="jornal-sinal"></span></summary>
+          <div class="jornal-texto"><p>O restaurante ainda não existe. Mas a crítica imaginária já recomenda a experiência: duas pessoas tentando uma receita pela primeira vez, música baixinha ao fundo e uma sobremesa compartilhada, mesmo se o jantar precisar de uma segunda tentativa.</p></div>
+        </details>
+      </article>
+      <article aria-labelledby="jornal-noticia5">
+        <p class="jornal-categoria">COMPORTAMENTO</p>
+        <h3 id="jornal-noticia5">Descoberto um luxo raro: tempo sem pressa</h3>
+        <p class="jornal-chamada">Uma conversa inteira sem olhar para o relógio pode valer mais do que mil planos.</p>
+        <details class="jornal-materia">
+          <summary>Leia a notícia <span aria-hidden="true" class="jornal-sinal"></span></summary>
+          <div class="jornal-texto"><p>Nesta pequena notícia do amanhã, não precisamos fazer nada grandioso. Bastaria reservar tempo para ouvir, para contar o que aconteceu no dia, para descansar e estar presente. É uma das coisas que mais quero continuar aprendendo.</p></div>
+        </details>
+      </article>
+      <article aria-labelledby="jornal-noticia6">
+        <p class="jornal-categoria">CARTA AO LEITOR</p>
+        <h3 id="jornal-noticia6">As próximas páginas ainda não foram escritas</h3>
+        <p class="jornal-chamada">A redação aceita qualquer aventura que a vida apresentar.</p>
+        <details class="jornal-materia">
+          <summary>Leia a carta <span aria-hidden="true" class="jornal-sinal"></span></summary>
+          <div class="jornal-texto"><p>Se existe uma notícia que eu gostaria de publicar no futuro, é a de que continuamos descobrindo jeitos de cuidar um do outro. Sem adivinhar o amanhã, sem prometer dias perfeitos. Só deixando um espaço para o que ainda vier.</p><p class="jornal-assinatura">— Com carinho, de quem imagina essas páginas com você.</p></div>
+        </details>
+      </article>
+    </div>
+    <footer class="jornal-rodape"><span>NOSSO CANTINHO · UM NOVO COMEÇO</span><span>FIM DA EDIÇÃO. NÃO DA HISTÓRIA.</span></footer>
+  </div>
+</section>
+<section id="memorias-animadas" class="memoria-extra" role="tabpanel" aria-labelledby="extra-tab-memorias-animadas" tabindex="0" hidden>
+  <header class="ma-intro">
+    <span class="ma-overline">CADERNO DE ILUSTRAÇÕES · 04 CENAS</span>
+    <h2 id="ma-titulo">Memórias sem foto</h2>
+    <p>Nem tudo cabe numa fotografia. Algumas coisas a gente guarda pelo que sentiu.</p>
+    <p class="ma-nota">Quatro ilustrações imaginadas, inspiradas em sentimentos e lembranças. Não são reproduções literais de acontecimentos.</p>
+  </header>
+  <div class="ma-album" data-ma-album>
+    <div class="ma-folhas">
+      <article class="ma-folha" data-ma-scene="0" aria-labelledby="ma-cena-01">
+        <figure class="ma-figura">
+          <svg class="ma-desenho ma-maos" viewBox="0 0 480 300" role="img" aria-labelledby="ma-maos-title ma-maos-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="ma-maos-title">Duas mãos se encontram</title><desc id="ma-maos-desc">Traços azuis desenham mãos que se aproximam, se encontram e recebem pequenos brilhos.</desc>
+            <defs><pattern id="ma-linhas-1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24h24" stroke="#7c97af" stroke-opacity=".12" stroke-width="1"/></pattern><linearGradient id="ma-azul-mao" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5edf4"/><stop offset="1" stop-color="#a9c1d7"/></linearGradient></defs>
+            <rect width="480" height="300" rx="7" fill="#faf4e9"/><rect width="480" height="300" fill="url(#ma-linhas-1)"/>
+            <g stroke="#8999ac" stroke-width="1.5" fill="none" opacity=".55" stroke-linecap="round"><path d="M25 65q38 12 70 0M26 70q20 6 37 4M387 226q35 -11 63 3M408 236q19 -4 32 0"/><path d="M55 241q11 -8 23 -4M403 59q13 -5 24 2"/></g>
+            <g class="ma-halo ma-motion" fill="none" stroke="#c0a27d" stroke-width="1.2"><ellipse cx="240" cy="144" rx="97" ry="79" stroke-dasharray="1 11" stroke-linecap="round"/><path d="M240 55v-11m0 197v-11m-107-86h-12m238 0h-12"/></g>
+            <g class="ma-left-hand ma-motion" stroke="#244e75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="url(#ma-azul-mao)" d="M-6 204l95 -29 38 47-103 55z"/>
+              <path fill="#d4b392" d="M83 188q27-25 48-42l34-16q13-7 29 0l48 21q9 4 6 12-3 7-16 5l-35-10 32 19q7 5 4 13-3 7-12 5l-42-17 30 22q7 5 2 12-5 6-14 1l-42-24 24 22q8 7 2 13-5 5-13 1l-39-25q-23 0-42 14l-29-38z"/>
+              <path d="M132 147l28-4q18-5 29 1m-64 43q17-5 26-1m21-8l6 3m-23 9l6 4m-17 6l6 4" fill="none" stroke-width="1.7"/>
+              <path d="M24 200l28 43m-13-48l28 43m-12-47l28 43" stroke="#537da0" stroke-width="2" fill="none"/>
+            </g>
+            <g class="ma-right-hand ma-motion" stroke="#244e75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#7895b2" d="M486 106l-96 24-33-49 107-51z"/>
+              <path fill="#eadbc5" d="M389 113q-28 29-50 45l-33 12q-16 4-29-4l-42-26q-11-6-6-14 4-6 13-3l30 12-25-22q-7-6-3-13 4-7 13-3l32 19-24-24q-6-6-2-12 5-6 12-2l36 27-16-22q-5-6 0-11 5-6 12 1l30 29q23 7 44-6z"/>
+              <path d="M343 143l-26 9q-18 7-30-1m30-31q-8 8-15 10" fill="none" stroke-width="1.7"/>
+              <path d="M456 105l-29-44m16 47l-29-43m15 47l-29-43" stroke="#c3d4e4" stroke-width="2" fill="none"/>
+            </g>
+            <g class="ma-spark ma-motion" stroke="#a88651" stroke-linecap="round" stroke-width="2" fill="none"><path d="M239 94v19m-9-10h19M282 177v14m-7-7h14M205 164v11m-6-5h12M267 82l3 5 5 3-5 3-3 5-3-5-5-3 5-3z"/><path d="M231 97q-11-15-18-5-4 9 18 22 22-13 18-22-7-10-18 5" fill="#b68c8b" stroke="#9d7775"/></g>
+            <path d="M39 278q78-8 147 1t158 0 96-8" fill="none" stroke="#244e75" opacity=".3" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <figcaption><span>01 / 04</span><span>um gesto pequeno</span></figcaption>
+        </figure>
+        <div class="ma-texto"><span class="ma-etiqueta">UMA CENA IMAGINADA</span><h3 id="ma-cena-01">Encontro de mãos</h3><p>Tem afeto que dispensa qualquer frase. Basta o gesto de escolher ficar perto.</p></div>
+      </article>
+      <article class="ma-folha" data-ma-scene="1" aria-labelledby="ma-cena-02">
+        <figure class="ma-figura">
+          <svg class="ma-desenho ma-chuva" viewBox="0 0 480 300" role="img" aria-labelledby="ma-chuva-title ma-chuva-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="ma-chuva-title">Dois juntos sob um guarda-chuva</title><desc id="ma-chuva-desc">Gotas caem, poças fazem círculos e um guarda-chuva azul balança sobre duas silhuetas ilustradas.</desc>
+            <defs><pattern id="ma-linhas-2" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24h24" stroke="#7c97af" stroke-opacity=".12" stroke-width="1"/></pattern><clipPath id="ma-chuva-clip"><rect width="480" height="300" rx="7"/></clipPath></defs>
+            <rect width="480" height="300" rx="7" fill="#faf4e9"/><rect width="480" height="300" fill="url(#ma-linhas-2)"/>
+            <g clip-path="url(#ma-chuva-clip)">
+              <g stroke="#7796b1" opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"><path d="M20 230q65-15 125 4t125 1 190 0"/><path d="M34 235q60 13 127 6m138-2q82 7 153-8"/></g>
+              <g class="ma-rain ma-motion" stroke="#4c789d" stroke-width="1.8" stroke-linecap="round" opacity=".6"><path d="M39 5l-10 23m54 2L73 53m53-50l-10 23m56 10l-10 23m48-52l-10 23m56 2l-10 23m56-48l-10 23m58 9l-10 23m58-56l-10 23m56 10l-10 23M36 85L23 112m71-34L81 105m-39 35l-10 23m48 8l-10 23m330-110l-13 27m58-32l-13 27m7 47l-10 23m-50-7l-10 23"/></g>
+              <g class="ma-rain-far ma-motion" stroke="#7898ae" stroke-width="1.3" stroke-linecap="round" opacity=".42"><path d="M61 30l-9 16m53 19l-9 16M18 58L9 74m62 50l-9 16m-7 48l-9 16m357-155l-9 16m48 10l-9 16m-37 36l-9 16m54 16l-9 16m-41 31l-9 16M152 16l-9 16m85 21l-9 16m92-39l-9 16"/></g>
+              <ellipse cx="240" cy="253" rx="111" ry="15" fill="#b7c9d9" opacity=".55"/>
+              <g class="ma-ripple ma-motion" fill="none" stroke="#527d9e" stroke-width="1.5"><ellipse cx="95" cy="253" rx="20" ry="5"/><ellipse cx="389" cy="259" rx="23" ry="5"/><ellipse cx="282" cy="275" rx="30" ry="5"/></g>
+              <g class="ma-under-umbrella ma-motion" stroke="#224c72" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M192 170q-17 42-15 70l46 5 21-4-14-73z" fill="#80a3bf" stroke-width="2.7"/>
+                <path d="M253 166q-17 29-22 72l54 8 17-6-22-71z" fill="#e9d5b9" stroke-width="2.7"/>
+                <path d="M205 211q9 15 27 11m9-10q-11 11-20 10" fill="none" stroke-width="6"/>
+                <path d="M190 241l-1 16m23-13l1 15m38-14l-5 14m29-13l3 11" fill="none" stroke-width="5"/>
+                <path d="M184 258h15m7 2h15m17 0h16m18-2h14" fill="none" stroke-width="3.6"/>
+                <ellipse cx="210" cy="152" rx="21" ry="24" fill="#baa18b" stroke-width="2.5"/><ellipse cx="262" cy="149" rx="21" ry="24" fill="#e4c4a9" stroke-width="2.5"/>
+                <path d="M190 151q-5-22 11-26 15-7 25 7l-4 17q-7-12-18-9z" fill="#365774" stroke-width="2"/>
+                <path d="M244 149q-4-29 15-29 20-1 25 21l-3 20-7-10q-6-13-15-13-5 9-15 11z" fill="#365774" stroke-width="2"/>
+                <path d="M229 115l21 76q4 11 13 6t7-12" stroke-width="3.6" fill="none"/>
+              </g>
+              <g class="ma-umbrella ma-motion" stroke="#244e75" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M123 129Q148 50 236 43q87-6 121 69-25-9-43 12-23-11-44 4-22-15-46 1-25-10-48 7-25-12-53-7z" fill="#729bbf"/>
+                <path d="M176 136q9-55 60-93-29 40-12 86m12-86q52 35 34 85m-34-85q86 18 78 81" fill="none" stroke="#376b95" stroke-width="2"/>
+                <path d="M123 129q53-34 112-34 67-4 122 17" fill="none" stroke="#c4dbed" stroke-width="1.6" opacity=".8"/>
+                <path d="M236 43l-3-9" fill="none" stroke-width="4"/>
+              </g>
+              <g stroke="#ab987c" stroke-width="1.5" fill="none" opacity=".7"><path d="M23 44q25 7 40-4m353 179q21-2 37 6M16 273q27-8 45-2"/></g>
+            </g>
+          </svg>
+          <figcaption><span>02 / 04</span><span>um abrigo</span></figcaption>
+        </figure>
+        <div class="ma-texto"><span class="ma-etiqueta">METÁFORA ILUSTRADA</span><h3 id="ma-cena-02">O nosso cantinho</h3><p>Mesmo quando o mundo parece apressado, que a gente saiba fazer um espaço tranquilo um para o outro.</p></div>
+      </article>
+      <article class="ma-folha" data-ma-scene="2" aria-labelledby="ma-cena-03">
+        <figure class="ma-figura">
+          <svg class="ma-desenho ma-cinema" viewBox="0 0 480 300" role="img" aria-labelledby="ma-cinema-title ma-cinema-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="ma-cinema-title">Uma sala de cinema de papel</title><desc id="ma-cinema-desc">Cortinas se abrem, o projetor gira e brilhos aparecem numa tela de cinema, diante de duas pessoas.</desc>
+            <defs><pattern id="ma-linhas-3" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24h24" stroke="#7c97af" stroke-opacity=".12" stroke-width="1"/></pattern><clipPath id="ma-cinema-clip"><rect x="104" y="35" width="272" height="171" rx="10"/></clipPath></defs>
+            <rect width="480" height="300" rx="7" fill="#faf4e9"/><rect width="480" height="300" fill="url(#ma-linhas-3)"/>
+            <rect x="71" y="23" width="338" height="202" rx="13" fill="#bdcbd8" stroke="#284f74" stroke-width="2.8"/>
+            <path d="M92 41h296v169H92z" fill="#253f5f" stroke="#254e75" stroke-width="2.5"/>
+            <g clip-path="url(#ma-cinema-clip)"><rect x="104" y="35" width="272" height="171" fill="#f2e7cf"/><circle cx="240" cy="119" r="62" fill="#d5c5a5" opacity=".32"/>
+              <path d="M104 35l134 84-134 87z" fill="#ffecc2" opacity=".6" class="ma-project-light ma-motion"/>
+              <g class="ma-screen-star ma-motion" stroke="#456f96" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M240 58l13 40 42 0-34 24 13 40-34-25-34 25 13-40-34-24h42z" fill="#e1c390" />
+                <path d="M171 70v16m-8-8h16m143 63v18m-9-9h18m-159 20v10m-5-5h10m151-102v10m-5-5h10"/>
+              </g>
+              <g class="ma-curtain-left ma-motion" fill="#315b84" stroke="#234768" stroke-width="2.4"><path d="M104 35h137q-15 60-16 93 0 46 16 78H104z"/><path d="M119 36q18 91 0 169m24-169q20 91 0 169m24-169q17 91 0 169m24-169q17 91 0 169m24-169q18 91 0 169" fill="none" stroke="#5f83a3" stroke-width="1.8"/></g>
+              <g class="ma-curtain-right ma-motion" fill="#315b84" stroke="#234768" stroke-width="2.4"><path d="M376 35H239q15 60 16 93 0 46-16 78h137z"/><path d="M361 36q-18 91 0 169m-24-169q-20 91 0 169m-24-169q-17 91 0 169m-24-169q-17 91 0 169m-24-169q-18 91 0 169" fill="none" stroke="#5f83a3" stroke-width="1.8"/></g>
+            </g>
+            <path d="M85 29q154 26 310 0" stroke="#7390aa" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <g fill="#d6c6a9" stroke="#244e75" stroke-width="2" stroke-linejoin="round"><path d="M41 175l34 6-8 36-32-7z"/><path d="M43 177l-2-12m10 14l-2-16m9 17l1-14m6 15l2-17m2 18l5-9" fill="none" stroke="#aa895e"/></g>
+            <g class="ma-reel ma-motion" stroke="#294f73" stroke-width="2.3" fill="#bdccd8"><circle cx="48" cy="135" r="19"/><circle cx="48" cy="135" r="6" fill="#f8f0df"/><g fill="#f8f0df"><circle cx="48" cy="123" r="4.5"/><circle cx="60" cy="135" r="4.5"/><circle cx="48" cy="147" r="4.5"/><circle cx="36" cy="135" r="4.5"/></g></g>
+            <g stroke="#234b70" stroke-linejoin="round" stroke-width="2.7"><path d="M90 296v-58q0-13 14-15h272q14 2 14 15v58z" fill="#4c7192"/><path d="M96 244h288m-233-17v69m89-69v69m89-69v69" fill="none" stroke="#7695af" stroke-width="1.5"/>
+              <g class="ma-audience ma-motion"><path d="M162 293v-34q0-20 18-30 31-13 58 0 19 10 19 30v34z" fill="#2c4e73"/><path d="M223 293v-41q0-19 20-28 28-12 54 0 23 9 23 28v41z" fill="#365f86"/>
+              <ellipse cx="207" cy="208" rx="23" ry="26" fill="#a99480"/><ellipse cx="267" cy="202" rx="23" ry="26" fill="#e0c5a7"/>
+              <path d="M184 208q-6-28 22-29 25 2 24 24l-7 11-7-13q-14-6-24 7zM244 202q-4-28 20-30 26-2 28 26l-4 23-9-15-6-17-21 14z" fill="#223f5d" stroke-width="2"/>
+              </g>
+            </g>
+            <path d="M68 277h22m301 0h22" stroke="#a18d71" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <figcaption><span>03 / 04</span><span>duas cadeiras</span></figcaption>
+        </figure>
+        <div class="ma-texto"><span class="ma-etiqueta">INSPIRADA NOS NOSSOS PASSEIOS</span><h3 id="ma-cena-03">Antes da tela acender</h3><p>Às vezes, o melhor do filme nem está no filme. Está em saber quem escolheu a cadeira ao seu lado.</p></div>
+      </article>
+      <article class="ma-folha" data-ma-scene="3" aria-labelledby="ma-cena-04">
+        <figure class="ma-figura">
+          <svg class="ma-desenho ma-danca" viewBox="0 0 480 300" role="img" aria-labelledby="ma-danca-title ma-danca-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="ma-danca-title">Dança de traços e estrelas</title><desc id="ma-danca-desc">Uma figura ilustrada dança enquanto fitas de luz se desenham, estrelas se movem e uma silhueta aplaude.</desc>
+            <defs><pattern id="ma-linhas-4" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24h24" stroke="#7c97af" stroke-opacity=".12" stroke-width="1"/></pattern><radialGradient id="ma-palco-grad"><stop stop-color="#e8c98d" stop-opacity=".55"/><stop offset="1" stop-color="#e8c98d" stop-opacity="0"/></radialGradient></defs>
+            <rect width="480" height="300" rx="7" fill="#faf4e9"/><rect width="480" height="300" fill="url(#ma-linhas-4)"/>
+            <path d="M39 239q73-19 189-16 126-2 214 19" fill="none" stroke="#6384a0" stroke-width="2"/><ellipse cx="243" cy="238" rx="142" ry="18" fill="#b4c5d4" opacity=".45"/>
+            <ellipse cx="247" cy="144" rx="138" ry="129" fill="url(#ma-palco-grad)"/>
+            <g class="ma-spot ma-motion" fill="#dbc79f" stroke="#b79b6e" stroke-width="1.2" opacity=".35"><path d="M77 20l100 217 88-3zM405 20L217 234l102 11z"/></g>
+            <g class="ma-ribbon ma-motion" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M96 172q64 31 151 6t130 4q30 35-38 36-95 3-137-38-28-28 51-77t101-41" stroke="#c1a477" stroke-width="3.7"/><path pathLength="1" d="M101 150q62-61 116-19t101-2 56-45" stroke="#5f8eb9" stroke-width="2.8"/></g>
+            <g class="ma-dancer ma-motion" stroke="#234e75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="250" cy="83" rx="22" ry="25" fill="#d5b69c"/>
+              <path d="M229 86q-6-29 19-32 26 0 26 24l-7 9-7-17q-17 4-27 15z" fill="#315779" stroke-width="2.4"/>
+              <path d="M241 106q-17 25-9 57l-34 40q20 21 52 25 38-2 59-18l-42-47q7-29-10-57z" fill="#7fa8c9"/>
+              <path d="M242 125q-20 37-63 15l-28-20m108 2q26 3 36-24l11-39" fill="none" stroke="#d5b69c" stroke-width="10"/>
+              <path d="M149 120l-9-7m165-54l3-9" fill="none" stroke="#234e75" stroke-width="3"/>
+              <path d="M241 224l-25 24-30 4m74-24l13 24 21 1" fill="none" stroke="#294e72" stroke-width="8"/>
+              <path d="M198 203q46 7 111 7m-88-21q17 13 19 38m30-38q-7 15-5 39" fill="none" stroke="#d6e5ee" stroke-width="1.8" opacity=".8"/>
+              <path d="M234 161q17 9 33 2" fill="none" stroke="#325f86" stroke-width="3"/>
+            </g>
+            <g class="ma-dance-stars ma-motion" stroke="#9f8355" stroke-width="2" fill="none" stroke-linecap="round"><path d="M105 70v21m-10-10h20m249 58v20m-10-10h20m-28-95v10m-5-5h10m-192 121v10m-5-5h10"/><path d="M309 93l4 8 8 3-8 3-4 8-3-8-8-3 8-3z" fill="#d2b988"/><path d="M116 112q-10-13-17-5-4 8 17 20 21-12 17-20-7-8-17 5" fill="#b48c88" stroke="#a17f7a"/></g>
+            <g stroke="#254d74" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><path d="M20 297v-38q0-19 21-23l44-1q20 4 20 23v39z" fill="#426c91"/><ellipse cx="62" cy="225" rx="20" ry="23" fill="#bc9b81"/><path d="M42 225q-5-24 19-26 22 0 24 21l-11 3-6-12-18 9z" fill="#284b6d"/><g class="ma-clap ma-motion"><path d="M67 261l23-23 8 4-18 28" fill="#bc9b81"/><path d="M91 243l4-15 5-1 0 17m-2-5l10-8 3 4-10 13" fill="#d4b59a"/></g><path d="M93 257l15-19" fill="none" stroke-width="4"/></g>
+            <path d="M26 31q18 7 35 1m359 19q15-6 34 0M363 271q42 3 74-3" opacity=".5" fill="none" stroke="#7798b1" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <figcaption><span>04 / 04</span><span>um passo de cada vez</span></figcaption>
+        </figure>
+        <div class="ma-texto"><span class="ma-etiqueta">INSPIRADA NA ADMIRAÇÃO</span><h3 id="ma-cena-04">Quando você dança</h3><p>Tem força e beleza em se permitir brilhar. Que eu nunca me canse de admirar cada descoberta sua.</p></div>
+      </article>
+    </div>
+    <nav class="ma-controles" data-ma-controls hidden aria-label="Controles de Memórias sem foto">
+      <button type="button" class="ma-botao ma-nav" data-ma-action="prev" aria-label="Ilustração anterior"><span aria-hidden="true">←</span><span>Anterior</span></button>
+      <button type="button" class="ma-botao ma-play" data-ma-action="toggle" aria-pressed="false"><span data-ma-play-icon aria-hidden="true">▷</span><span data-ma-play-label>Animar</span></button>
+      <button type="button" class="ma-botao ma-nav" data-ma-action="next" aria-label="Próxima ilustração"><span>Próxima</span><span aria-hidden="true">→</span></button>
+    </nav>
+    <div class="ma-rodape" data-ma-footer hidden>
+      <div class="ma-dots" aria-label="Escolher ilustração">
+        <button type="button" data-ma-index="0" aria-label="Encontro de mãos"></button><button type="button" data-ma-index="1" aria-label="O nosso cantinho"></button><button type="button" data-ma-index="2" aria-label="Antes da tela acender"></button><button type="button" data-ma-index="3" aria-label="Quando você dança"></button>
+      </div><span class="ma-status" data-ma-status role="status" aria-live="polite">Ilustração 1 de 4</span>
+    </div>
+  </div>
+</section>
+<section id="cabine" class="memoria-extra cabine-amor" role="tabpanel" aria-labelledby="extra-tab-cabine" tabindex="0" hidden>
+  <div class="cabine-paper">
+    <header class="cabine-heading">
+      <p class="cabine-kicker">LINHA PARTICULAR &nbsp; · &nbsp; 005 RECADOS</p>
+      <h2 id="cabine-titulo">Cabine do amor</h2>
+      <p>Nem toda ligação precisa de distância. Às vezes, basta um número para encontrar um carinho.</p>
+    </header>
+    <div class="cabine-layout">
+      <aside class="cabine-directory" aria-label="Ramais da cabine">
+        <span class="cabine-stamp" aria-hidden="true">♥</span>
+        <p class="cabine-directory-kicker">AGENDA DE BOLSO</p>
+        <h3>Para quando…</h3>
+        <p>Escolha o ramal, ou digite os três números no telefone.</p>
+        <ol class="cabine-extensions">
+          <li><button type="button" data-cabine-extension="201"><b>201</b><span>Sentir saudade</span><span aria-hidden="true">↗</span></button></li>
+          <li><button type="button" data-cabine-extension="202"><b>202</b><span>Precisar sorrir</span><span aria-hidden="true">↗</span></button></li>
+          <li><button type="button" data-cabine-extension="203"><b>203</b><span>O dia pesar</span><span aria-hidden="true">↗</span></button></li>
+          <li><button type="button" data-cabine-extension="204"><b>204</b><span>Pensar no futuro</span><span aria-hidden="true">↗</span></button></li>
+          <li><button type="button" data-cabine-extension="205"><b>205</b><span>Não houver motivo</span><span aria-hidden="true">↗</span></button></li>
+        </ol>
+        <small>Ramais fictícios deste cantinho. Nenhuma chamada telefônica real.</small>
+      </aside>
+      <div class="cabine-phone" aria-label="Telefone interativo">
+        <div class="cabine-handset" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="cabine-phone-body">
+          <div class="cabine-brand"><span>♥</span> NOSSO CANTINHO <span>♥</span></div>
+          <form class="cabine-dial-form" novalidate>
+            <label class="cabine-sr" for="cabine-dial">Ramal de três dígitos</label>
+            <div class="cabine-screen"><span>RAMAL</span><input id="cabine-dial" name="ramal" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="— — —" aria-describedby="cabine-status"><span class="cabine-signal" aria-hidden="true">●</span></div>
+            <div class="cabine-keypad" role="group" aria-label="Teclado numérico">
+              <button type="button" data-cabine-digit="1">1</button><button type="button" data-cabine-digit="2">2</button><button type="button" data-cabine-digit="3">3</button>
+              <button type="button" data-cabine-digit="4">4</button><button type="button" data-cabine-digit="5">5</button><button type="button" data-cabine-digit="6">6</button>
+              <button type="button" data-cabine-digit="7">7</button><button type="button" data-cabine-digit="8">8</button><button type="button" data-cabine-digit="9">9</button>
+              <button type="button" data-cabine-clear aria-label="Limpar números"><span aria-hidden="true">C</span></button><button type="button" data-cabine-digit="0">0</button><button type="button" data-cabine-delete aria-label="Apagar último número">⌫</button>
+            </div>
+            <button type="submit" class="cabine-connect">♥ &nbsp; Conectar ao recado</button>
+          </form>
+          <p id="cabine-status" class="cabine-status" role="status">A linha está esperando por você.</p>
+          <div class="cabine-speaker" aria-hidden="true"></div>
+        </div>
+        <div class="cabine-cord" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="cabine-receipt" aria-labelledby="cabine-receipt-title">
+      <header><span aria-hidden="true">✧</span><p id="cabine-receipt-title">RECADO PARTICULAR &nbsp; / &nbsp; COM CARINHO</p><span aria-hidden="true">♡</span></header>
+      <p class="cabine-empty">Escolha um ramal para abrir um recadinho. Ele ficará aqui para você ler devagar.</p>
+      <div class="cabine-messages" aria-live="polite">
+        <article data-cabine-message="201"><p class="cabine-note-number">RAMAL 201 · SAUDADE</p><h3>Um abraço daqui.</h3><p class="cabine-message-copy">Se a saudade apertar, guarda um pouquinho do meu abraço aí com você. Não precisa contar as horas. Só lembra que, entre tantas coisas que acontecem no meu dia, pensar em você ainda deixa tudo mais leve.</p></article>
+        <article data-cabine-message="202"><p class="cabine-note-number">RAMAL 202 · SORRISO</p><h3>Seu sorriso é meu lugar favorito.</h3><p class="cabine-message-copy">Eu queria ter uma coleção de todos os seus sorrisos. Até daqueles que aparecem quando a gente ri de alguma bobagem. Se eu pudesse escolher uma coisa pra repetir infinitas vezes, seria ouvir você rindo perto de mim.</p></article>
+        <article data-cabine-message="203"><p class="cabine-note-number">RAMAL 203 · ACOLHIMENTO</p><h3>Hoje, só respira.</h3><p class="cabine-message-copy">Nem todo dia precisa ser perfeito. Se hoje foi difícil, fica tudo bem ir devagar. Você não precisa resolver o mundo de uma vez. Quero que lembre que descansar também é cuidar de si, e que seu carinho merece voltar pra você.</p></article>
+        <article data-cabine-message="204"><p class="cabine-note-number">RAMAL 204 · FUTURO</p><h3>As páginas em branco.</h3><p class="cabine-message-copy">Ainda tem tanta coisa que eu quero descobrir com você: lugares, conversas e aquelas pequenas alegrias que ninguém fotografa. Não sei como serão todas as próximas páginas, mas gosto demais da ideia de continuar escrevendo as nossas memórias.</p></article>
+        <article data-cabine-message="205"><p class="cabine-note-number">RAMAL 205 · SEM MOTIVO</p><h3>Uma coisa pequenininha.</h3><p class="cabine-message-copy">Não aconteceu nada de especial pra eu escrever isso. Só me deu vontade de lembrar você de que sua existência faz diferença na minha vida. E de dizer, mais uma vez, que eu gosto tanto de ter você no meu mundo.</p></article>
+      </div>
+      <div class="cabine-actions" hidden>
+        <button type="button" data-cabine-listen>▶ &nbsp; Ouvir narração sintética</button>
+        <button type="button" data-cabine-stop hidden>■ &nbsp; Parar</button>
+      </div>
+      <small class="cabine-audio-note">Os recados estão sempre disponíveis por escrito. A leitura, quando disponível, usa apenas uma voz sintética local em português; não é uma gravação pessoal.</small>
+      <noscript><p>O telefone interativo precisa de JavaScript, mas todos os recados podem ser lidos acima.</p></noscript>
+    </div>
+  </div>
+</section>
+</div>
+<div class="extras-after"><a href="#bilhetes">♡ &nbsp; Continuar para os bilhetes</a></div>
+</section>
+<section id="bilhetes" class="bilhetes-secao" aria-labelledby="bilhetes-titulo" hidden>
+<header class="bilhetes-capa">
+<span class="bilhetes-sobretitulo">✧ &ensp; 60 PEDACINHOS DE NÓS &ensp; ✧</span>
+<h2 id="bilhetes-titulo">Coisas que eu queria<br><em>te dizer.</em></h2>
+<p>Um fio de palavras, amores e lembranças. Alguns são poemas, outros são historinhas; todos têm um pouco do meu carinho.</p>
+<div class="bilhetes-acoes"><button id="bilhetes-sortear" type="button" hidden>♡ &nbsp; Escolher um bilhete</button><span class="bilhetes-contagem" id="bilhetes-contagem" aria-live="polite">60 bilhetes para descobrir</span></div>
+</header>
+<ol class="bilhetes-fio" aria-label="Sessenta bilhetes">
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-poema" id="bilhete-01" tabindex="-1" aria-labelledby="bilhete-titulo-01">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>01</span></div>
+<h3 id="bilhete-titulo-01">O azul</h3>
+<p>Se o céu tivesse ciúme,<br>ficaria sem cor.<br>É que meu azul preferido<br>anda de mãos dadas comigo.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-historia" id="bilhete-02" tabindex="-1" aria-labelledby="bilhete-titulo-02">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>02</span></div>
+<h3 id="bilhete-titulo-02">O primeiro de muitos</h3>
+<p>O primeiro buquê foi só uma flor entre tantos planos. Quando penso nele, penso em todos os outros que ainda quero entregar.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-declaracao" id="bilhete-03" tabindex="-1" aria-labelledby="bilhete-titulo-03">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>03</span></div>
+<h3 id="bilhete-titulo-03">Sem motivo especial</h3>
+<p>Não é aniversário, nem data importante. Só me deu vontade de deixar escrito que eu amo você.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-poema" id="bilhete-04" tabindex="-1" aria-labelledby="bilhete-titulo-04">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>04</span></div>
+<h3 id="bilhete-titulo-04">Pequena casa</h3>
+<p>Não preciso de paredes,<br>nem de chave ou portão.<br>Tem dias em que casa<br>é só a tua mão.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-historia" id="bilhete-05" tabindex="-1" aria-labelledby="bilhete-titulo-05">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>05</span></div>
+<h3 id="bilhete-titulo-05">O cinema</h3>
+<p>No cinema, até quando eu te estresso um pouquinho, kkk, continuo achando incrível poder dividir o dia contigo.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-declaracao" id="bilhete-06" tabindex="-1" aria-labelledby="bilhete-titulo-06">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>06</span></div>
+<h3 id="bilhete-titulo-06">Eu admiro você</h3>
+<p>Não me apaixonei só pela sua beleza. Admiro seu jeito, suas ideias, seus talentos e tudo o que ainda vou descobrir.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-poema" id="bilhete-07" tabindex="-1" aria-labelledby="bilhete-titulo-07">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>07</span></div>
+<h3 id="bilhete-titulo-07">Entre dois passos</h3>
+<p>Se eu pudesse parar o tempo,<br>escolheria um segundo: <br>aquele em que a gente ri<br>e esquece o resto do mundo.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-historia" id="bilhete-08" tabindex="-1" aria-labelledby="bilhete-titulo-08">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>08</span></div>
+<h3 id="bilhete-titulo-08">A dança</h3>
+<p>Naquela apresentação, cada passo seu me fazia admirar mais quem você é. Foi tão bonito descobrir um talento que eu ainda não conhecia.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-declaracao" id="bilhete-09" tabindex="-1" aria-labelledby="bilhete-titulo-09">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>09</span></div>
+<h3 id="bilhete-titulo-09">Na sua torcida</h3>
+<p>Quero te ver conquistar suas coisas. E quando algum sonho parecer distante, quero estar ali torcendo por você.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-poema" id="bilhete-10" tabindex="-1" aria-labelledby="bilhete-titulo-10">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>10</span></div>
+<h3 id="bilhete-titulo-10">Constelação</h3>
+<p>Não te prometo o céu inteiro.<br>Mas se a noite ficar escura,<br>procuro as estrelas contigo,<br>até amanhecer.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-historia" id="bilhete-11" tabindex="-1" aria-labelledby="bilhete-titulo-11">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>11</span></div>
+<h3 id="bilhete-titulo-11">O show</h3>
+<p>A gente foi porque você queria muito. Tinha música, risadas e alegria, mas minha lembrança preferida continua sendo ver você feliz.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-declaracao" id="bilhete-12" tabindex="-1" aria-labelledby="bilhete-titulo-12">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>12</span></div>
+<h3 id="bilhete-titulo-12">Do jeito que somos</h3>
+<p>Gosto quando somos nós mesmos, sem precisar impressionar ninguém. Até nossas caras bobas merecem lugar no álbum.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-poema" id="bilhete-13" tabindex="-1" aria-labelledby="bilhete-titulo-13">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>13</span></div>
+<h3 id="bilhete-titulo-13">Fica</h3>
+<p>Fica mais cinco minutos.<br>Ou mais cinco vidas.<br>O relógio pode reclamar,<br>eu não vou apressar a despedida.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-historia" id="bilhete-14" tabindex="-1" aria-labelledby="bilhete-titulo-14">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>14</span></div>
+<h3 id="bilhete-titulo-14">Uma tarde comum</h3>
+<p>Aquele dia de dezembro nem precisou de roteiro. A gente ficou junto, se divertiu e provou que companhia boa basta.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-declaracao" id="bilhete-15" tabindex="-1" aria-labelledby="bilhete-titulo-15">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>15</span></div>
+<h3 id="bilhete-titulo-15">Meu compromisso</h3>
+<p>Eu não quero só colecionar dias ótimos. Quero aprender a cuidar de nós nos dias complicados também.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-poema" id="bilhete-16" tabindex="-1" aria-labelledby="bilhete-titulo-16">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>16</span></div>
+<h3 id="bilhete-titulo-16">O buquê</h3>
+<p>Flor por flor,<br>sem saber contar.<br>A primeira foi só o começo<br>do jardim que quero plantar.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-historia" id="bilhete-17" tabindex="-1" aria-labelledby="bilhete-titulo-17">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>17</span></div>
+<h3 id="bilhete-titulo-17">Três paradas</h3>
+<p>Uma exposição, um shopping e um rodízio. Três lugares diferentes, uma coisa em comum: eu estava com você, e foi isso que fez o dia valer.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-declaracao" id="bilhete-18" tabindex="-1" aria-labelledby="bilhete-titulo-18">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>18</span></div>
+<h3 id="bilhete-titulo-18">O seu sorriso</h3>
+<p>Não sei como explicar. Ver você sorrir muda meu humor quase na hora. É uma das minhas pequenas fraquezas.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-poema" id="bilhete-19" tabindex="-1" aria-labelledby="bilhete-titulo-19">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>19</span></div>
+<h3 id="bilhete-titulo-19">O meu lugar</h3>
+<p>O mundo faz barulho.<br>O vento passa depressa.<br>Teu abraço é a vírgula<br>que a minha vida precisava.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-historia" id="bilhete-20" tabindex="-1" aria-labelledby="bilhete-titulo-20">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>20</span></div>
+<h3 id="bilhete-titulo-20">Um Natal diferente</h3>
+<p>Naquele Natal, tua companhia foi o presente que eu mais precisava. Não tinha embrulho nenhum, mas eu guardo até hoje.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-declaracao" id="bilhete-21" tabindex="-1" aria-labelledby="bilhete-titulo-21">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>21</span></div>
+<h3 id="bilhete-titulo-21">Mais que palavras</h3>
+<p>Eu quero demonstrar carinho com atitudes, não só frases bonitas. Que cada bilhete também me lembre disso.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-poema" id="bilhete-22" tabindex="-1" aria-labelledby="bilhete-titulo-22">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>22</span></div>
+<h3 id="bilhete-titulo-22">Melodia</h3>
+<p>Tem música que acaba<br>e deixa a gente querendo mais.<br>Tem gente que chega<br>e vira a música inteira.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-historia" id="bilhete-23" tabindex="-1" aria-labelledby="bilhete-titulo-23">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>23</span></div>
+<h3 id="bilhete-titulo-23">A biblioteca</h3>
+<p>Uma pequena história: um rapaz encontrou um livro sem título. Abriu na primeira página e descobriu que as melhores histórias ainda estavam por viver.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-declaracao" id="bilhete-24" tabindex="-1" aria-labelledby="bilhete-titulo-24">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>24</span></div>
+<h3 id="bilhete-titulo-24">O meu plano favorito</h3>
+<p>O futuro tem milhares de possibilidades. A minha preferida é aquela em que a gente constrói coisas bonitas juntos.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-poema" id="bilhete-25" tabindex="-1" aria-labelledby="bilhete-titulo-25">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>25</span></div>
+<h3 id="bilhete-titulo-25">Metade do caminho</h3>
+<p>Se a estrada for longa,<br>não vou correr na frente.<br>Prefiro dividir os passos<br>e ir junto com a gente.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-historia" id="bilhete-26" tabindex="-1" aria-labelledby="bilhete-titulo-26">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>26</span></div>
+<h3 id="bilhete-titulo-26">O mapa</h3>
+<p>Imagine um mapa que não mostra cidades, só lembra os lugares onde duas pessoas sorriram. O nosso teria tanta marca que nem daria para dobrar.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-declaracao" id="bilhete-27" tabindex="-1" aria-labelledby="bilhete-titulo-27">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>27</span></div>
+<h3 id="bilhete-titulo-27">Me lembra</h3>
+<p>Se eu estiver distraído, me lembra que às vezes tudo o que você precisa é de atenção. Quero sempre aprender a te ouvir melhor.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-poema" id="bilhete-28" tabindex="-1" aria-labelledby="bilhete-titulo-28">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>28</span></div>
+<h3 id="bilhete-titulo-28">Fotografia</h3>
+<p>Se as fotos desbotarem,<br>se o papel perder a cor,<br>quero continuar lembrando<br>do jeito que você me olhou.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-historia" id="bilhete-29" tabindex="-1" aria-labelledby="bilhete-titulo-29">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>29</span></div>
+<h3 id="bilhete-titulo-29">O gatinho e a carta</h3>
+<p>Um gato encontrou uma carta na janela, tentou ler, derrubou no chão e decidiu dormir em cima dela. Até ele sabia que o carinho precisava ficar quentinho.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-declaracao" id="bilhete-30" tabindex="-1" aria-labelledby="bilhete-titulo-30">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>30</span></div>
+<h3 id="bilhete-titulo-30">Coração confortável</h3>
+<p>Acho bonito quando não precisamos inventar assunto. Estar perto já é suficiente para o momento ficar bom.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-poema" id="bilhete-31" tabindex="-1" aria-labelledby="bilhete-titulo-31">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>31</span></div>
+<h3 id="bilhete-titulo-31">Silêncio</h3>
+<p>Não é preciso uma conversa<br>para entender o que eu sinto.<br>Às vezes, o amor faz silêncio<br>e ainda assim diz tanto.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-historia" id="bilhete-32" tabindex="-1" aria-labelledby="bilhete-titulo-32">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>32</span></div>
+<h3 id="bilhete-titulo-32">Duas cadeiras</h3>
+<p>Numa história que eu gosto de imaginar, duas cadeiras ficam sempre perto da janela. Uma ao lado da outra, porque há conversas que merecem o fim da tarde inteiro.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-declaracao" id="bilhete-33" tabindex="-1" aria-labelledby="bilhete-titulo-33">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>33</span></div>
+<h3 id="bilhete-titulo-33">Meu carinho</h3>
+<p>Se eu pudesse colocar um abraço dentro de um papel, este bilhete chegaria quentinho.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-poema" id="bilhete-34" tabindex="-1" aria-labelledby="bilhete-titulo-34">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>34</span></div>
+<h3 id="bilhete-titulo-34">Lua de bolso</h3>
+<p>Guardei a lua num bolso<br>para te entregar depois.<br>Mas ela ficou pequena<br>perto de nós dois.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-historia" id="bilhete-35" tabindex="-1" aria-labelledby="bilhete-titulo-35">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>35</span></div>
+<h3 id="bilhete-titulo-35">A estrela atrasada</h3>
+<p>Uma estrela chegou atrasada ao céu. As outras perguntaram onde ela estava. Ela respondeu que tinha parado para iluminar o caminho de duas pessoas.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-declaracao" id="bilhete-36" tabindex="-1" aria-labelledby="bilhete-titulo-36">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>36</span></div>
+<h3 id="bilhete-titulo-36">Te descobrir</h3>
+<p>Eu adoro perceber coisas novas sobre você. Saber que ainda tenho tanto a conhecer faz a vida contigo parecer uma aventura.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-poema" id="bilhete-37" tabindex="-1" aria-labelledby="bilhete-titulo-37">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>37</span></div>
+<h3 id="bilhete-titulo-37">Chuva mansa</h3>
+<p>Se chover no nosso dia,<br>que chova sem ter pressa.<br>A gente divide o guarda-chuva<br>e inventa outra promessa.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-historia" id="bilhete-38" tabindex="-1" aria-labelledby="bilhete-titulo-38">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>38</span></div>
+<h3 id="bilhete-titulo-38">Um desenho simples</h3>
+<p>Imagine um caderno cheio de corações tortos. Nenhum perfeito, todos diferentes. O último é o mais bonito porque foi desenhado por duas mãos.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-declaracao" id="bilhete-39" tabindex="-1" aria-labelledby="bilhete-titulo-39">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>39</span></div>
+<h3 id="bilhete-titulo-39">Menos pressa</h3>
+<p>Quero mais tardes sem olhar o relógio, mais passeios sem roteiro e mais conversas que começam por nada e terminam em risada.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-poema" id="bilhete-40" tabindex="-1" aria-labelledby="bilhete-titulo-40">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>40</span></div>
+<h3 id="bilhete-titulo-40">De repente</h3>
+<p>Eu tinha tantos planos,<br>tantas coisas pra fazer.<br>Agora, no meio de todos eles,<br>sempre encontro você.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-historia" id="bilhete-41" tabindex="-1" aria-labelledby="bilhete-titulo-41">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>41</span></div>
+<h3 id="bilhete-titulo-41">A janela azul</h3>
+<p>Era uma vez uma janela azul que via o mundo passar. Mas seu momento preferido era quando duas pessoas chegavam e paravam só para conversar.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-declaracao" id="bilhete-42" tabindex="-1" aria-labelledby="bilhete-titulo-42">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>42</span></div>
+<h3 id="bilhete-titulo-42">Nas pequenas coisas</h3>
+<p>Não são só os grandes presentes. São os detalhes, a presença e a vontade de fazer o outro se sentir querido.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-poema" id="bilhete-43" tabindex="-1" aria-labelledby="bilhete-titulo-43">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>43</span></div>
+<h3 id="bilhete-titulo-43">Sem rima</h3>
+<p>O amor nem sempre rima.<br>Às vezes tropeça, dá risada,<br>pede desculpa, volta,<br>e escolhe ficar.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-historia" id="bilhete-44" tabindex="-1" aria-labelledby="bilhete-titulo-44">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>44</span></div>
+<h3 id="bilhete-titulo-44">O filme sem roteiro</h3>
+<p>Se nossa história fosse um filme, eu não pediria para cortar as nossas trapalhadas. Elas também são parte daquilo que torna tudo tão nosso.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-declaracao" id="bilhete-45" tabindex="-1" aria-labelledby="bilhete-titulo-45">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>45</span></div>
+<h3 id="bilhete-titulo-45">Dia ruim</h3>
+<p>Você não precisa estar bem o tempo todo para merecer amor. Nos dias difíceis, continue sendo você, um passo de cada vez.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-poema" id="bilhete-46" tabindex="-1" aria-labelledby="bilhete-titulo-46">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>46</span></div>
+<h3 id="bilhete-titulo-46">Uma luz</h3>
+<p>Quando o dia pesa,<br>lembro do teu sorriso.<br>Não resolve o universo,<br>mas deixa o meu mais bonito.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-historia" id="bilhete-47" tabindex="-1" aria-labelledby="bilhete-titulo-47">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>47</span></div>
+<h3 id="bilhete-titulo-47">O dia do futuro</h3>
+<p>Imagino a gente mais velho encontrando esses bilhetes por acaso. Talvez a gente ria de algumas frases e, por um instante, volte a ser quem é hoje.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-declaracao" id="bilhete-48" tabindex="-1" aria-labelledby="bilhete-titulo-48">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>48</span></div>
+<h3 id="bilhete-titulo-48">Nosso jeito</h3>
+<p>Eu não trocaria nossas brincadeiras por um romance de filme perfeito. A nossa história tem personalidade, até nas partes atrapalhadas.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-poema" id="bilhete-49" tabindex="-1" aria-labelledby="bilhete-titulo-49">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>49</span></div>
+<h3 id="bilhete-titulo-49">Dois cafés</h3>
+<p>Dois copos na mesa,<br>uma conversa sem hora.<br>O que eu queria da vida<br>cabe tão bem nessa demora.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-historia" id="bilhete-50" tabindex="-1" aria-labelledby="bilhete-titulo-50">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>50</span></div>
+<h3 id="bilhete-titulo-50">Uma palavra</h3>
+<p>Em uma pequena história, alguém tentou escrever uma declaração enorme. Depois de ocupar a página inteira, riscou tudo e deixou só: &#x27;fica comigo&#x27;.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-declaracao" id="bilhete-51" tabindex="-1" aria-labelledby="bilhete-titulo-51">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>51</span></div>
+<h3 id="bilhete-titulo-51">Obrigado</h3>
+<p>Obrigado por dividir momentos da sua vida comigo. Às vezes pareço não saber como dizer, mas eles significam muito.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-poema" id="bilhete-52" tabindex="-1" aria-labelledby="bilhete-titulo-52">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>52</span></div>
+<h3 id="bilhete-titulo-52">Um outubro qualquer</h3>
+<p>Não sei qual será o dia,<br>nem o mês que vai chegar.<br>Só sei que os calendários<br>terão histórias pra guardar.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-rosa bilhete-historia" id="bilhete-53" tabindex="-1" aria-labelledby="bilhete-titulo-53">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>53</span></div>
+<h3 id="bilhete-titulo-53">O caminho de volta</h3>
+<p>Imagina uma casa que sabe quando você está chegando. A luz acende, o silêncio muda, e alguém sorri antes mesmo de abrir a porta.</p>
+<span class="bilhete-doodle" aria-hidden="true">✿</span>
+</article><article class="bilhete papel-menta bilhete-declaracao" id="bilhete-54" tabindex="-1" aria-labelledby="bilhete-titulo-54">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>54</span></div>
+<h3 id="bilhete-titulo-54">Um pedido</h3>
+<p>Quando as coisas mudarem, que a gente continue conversando com honestidade, respeitando um ao outro e fazendo espaço para nossos sonhos.</p>
+<span class="bilhete-doodle" aria-hidden="true">♪</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-poema" id="bilhete-55" tabindex="-1" aria-labelledby="bilhete-titulo-55">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>55</span></div>
+<h3 id="bilhete-titulo-55">Sem legenda</h3>
+<p>Tem fotografia que nem precisa<br>de frase pra explicar.<br>Basta ver o nosso sorriso<br>para o coração lembrar.</p>
+<span class="bilhete-doodle" aria-hidden="true">☆</span>
+</article><article class="bilhete papel-creme bilhete-historia" id="bilhete-56" tabindex="-1" aria-labelledby="bilhete-titulo-56">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>56</span></div>
+<h3 id="bilhete-titulo-56">A flor teimosa</h3>
+<p>Uma flor nasceu num canto de pedra, encontrou um pedacinho de sol e cresceu ali. Às vezes, o que é delicado também é muito forte.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-azul bilhete-declaracao" id="bilhete-57" tabindex="-1" aria-labelledby="bilhete-titulo-57">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>57</span></div>
+<h3 id="bilhete-titulo-57">O começo</h3>
+<p>Meu amor por você não precisa de uma data para ser lembrado. Eu quero encontrar um motivo para cuidar dele todos os dias.</p>
+<span class="bilhete-doodle" aria-hidden="true">✧</span>
+</article><article class="bilhete papel-creme bilhete-poema" id="bilhete-58" tabindex="-1" aria-labelledby="bilhete-titulo-58">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>mini poema</span><span>58</span></div>
+<h3 id="bilhete-titulo-58">Última linha</h3>
+<p>Se este papel terminar,<br>não pense que acabou.<br>Ainda existe tanta vida<br>para escrever nós dois.</p>
+<span class="bilhete-doodle" aria-hidden="true">♡</span>
+</article></li>
+<li class="bilhete-par"><span class="bilhete-no" aria-hidden="true">♡</span><article class="bilhete papel-lilas bilhete-historia" id="bilhete-59" tabindex="-1" aria-labelledby="bilhete-titulo-59">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>historinha</span><span>59</span></div>
+<h3 id="bilhete-titulo-59">A próxima página</h3>
+<p>Toda história tem o ponto em que o leitor vira a folha. A nossa ainda tem um monte de páginas em branco, e eu acho isso maravilhoso.</p>
+<span class="bilhete-doodle" aria-hidden="true">✳</span>
+</article><article class="bilhete papel-areia bilhete-declaracao" id="bilhete-60" tabindex="-1" aria-labelledby="bilhete-titulo-60">
+<span class="bilhete-tape" aria-hidden="true"></span>
+<div class="bilhete-meta"><span>declaração</span><span>60</span></div>
+<h3 id="bilhete-titulo-60">Para quando ler</h3>
+<p>Se você chegou até aqui, imagina quantas coisas ainda tenho vontade de te dizer. Por enquanto, fica uma bem simples: eu te amo.</p>
+<span class="bilhete-doodle" aria-hidden="true">☾</span>
+</article></li>
+</ol>
+<div class="bilhetes-fim"><span aria-hidden="true">♡</span><p>O fim dos bilhetes, não da nossa história.</p><a href="#bilhetes" id="bilhetes-topo">↟ Voltar ao primeiro bilhete</a></div>
+</section>
     </main>
 
 
@@ -2697,11 +3500,16 @@ Com amor"
     <script src="spotify-player.js?v=37"></script>
     <script src="gato-arte.js?v=24"></script>
     <script src="gato.js?v=28"></script>
-    <script src="livro.js?v=36"></script>
+    <script src="livro.js?v=39c"></script>
 
     <script src="preludio-state.js?v=38"></script>
     <script src="preludio-art.js?v=38"></script>
-    <script src="preludio.js?v=38"></script>
+    <script src="preludio.js?v=39b"></script>
+    <script src="bilhetes.js?v=39b"></script>
+    <script src="extras.js?v=39"></script>
+    <script src="museum.js?v=39"></script>
+    <script src="animacoes.js?v=39"></script>
+    <script src="cabine.js?v=39"></script>
 </body>
 
 </html>
