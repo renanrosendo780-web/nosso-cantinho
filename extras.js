@@ -1,6 +1,6 @@
 (function(g){
  'use strict';
- const keys=Object.freeze(['museu','jornal','memorias-animadas','cabine']);
+ const keys=Object.freeze(['museu','jornal','memorias-animadas','cabine','universo','tempo','futuro-monte','jogo']);
  function nextTab(index,key,n=keys.length){
   if(!Number.isInteger(index)||index<0||index>=n||!n)return -1;
   if(key==='ArrowRight'||key==='ArrowDown')return(index+1)%n;
@@ -25,7 +25,7 @@
    t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();select(nextTab(i,e.key),{focus:true})}});
   });
   root.querySelector('.extras-after a')?.addEventListener('click',e=>{e.preventDefault();doc.getElementById('bilhetes')?.scrollIntoView({behavior:win.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
-  doc.addEventListener?.('memorias-view-change',e=>{if(e.detail?.view==='continuation')select(selected)});
+  doc.addEventListener?.('memorias-view-change',e=>{if(e.detail?.view==='continuation'&&e.detail?.page==='memorias-extras')select(selected)});
   select(0);
   return Object.freeze({selected:()=>keys[selected],select});
  }

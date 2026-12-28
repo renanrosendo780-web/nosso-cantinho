@@ -36,3 +36,13 @@
 @media(max-width:740px){.memoria-extra#museu .mu-display{grid-template-columns:1fr;gap:18px}.memoria-extra#museu .mu-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}.memoria-extra#museu .mu-piece{min-height:44px;font-size:13px}.memoria-extra#museu .mu-placard{margin:0 4px 5px}.memoria-extra#museu .mu-canvas{max-height:390px;object-fit:contain}}
 @media(max-width:360px){.memoria-extra#museu .mu-piece{font-size:12px;gap:4px}.memoria-extra#museu .mu-controls{gap:3px}.memoria-extra#museu .mu-controls button{padding-inline:7px;min-width:44px}}
 @media(prefers-reduced-motion:reduce){.memoria-extra#museu *{transition:none!important}}
+.memoria-extra#museu .mu-discovery{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:6px 4px;position:relative;border-top:1px solid #cdbfa3;border-bottom:1px solid #cdbfa3}
+.memoria-extra#museu .mu-progress{font:600 12px/1.5 system-ui,sans-serif;margin:3px 0;color:#456b8d}
+.memoria-extra#museu [data-mu-discover]{min-height:44px;padding:7px 12px;border:1px solid #9eb9ce;border-radius:4px;background:#e6f2fd;color:#214b75;font:650 12px/1.35 system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.memoria-extra#museu [data-mu-discover]:hover{background:#d1e7fb}
+.memoria-extra#museu .mu-piece[data-mu-visited="true"] span::after{content:"✓";padding-left:4px;font-size:10px}
+.memoria-extra#museu .mu-symbol{margin:16px 0 0;padding:0;border-top:1px solid #d6c5a4;color:#2d567e}
+.memoria-extra#museu .mu-symbol summary{display:list-item;cursor:pointer;font:650 13px/1.45 system-ui,sans-serif;padding:12px 0;min-height:44px}
+.memoria-extra#museu .mu-symbol summary:focus-visible{outline:3px solid #92bded;outline-offset:3px}
+.memoria-extra#museu .mu-symbol p{font:400 14px/1.6 Georgia,serif;margin:0 0 4px;color:#38536e}
+@media(max-width:740px){.memoria-extra#museu .mu-discovery{gap:6px}.memoria-extra#museu .mu-symbol{margin-top:14px}.memoria-extra#museu .mu-pieces .mu-piece:last-child{grid-column:1/-1}}

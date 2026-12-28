@@ -26,6 +26,7 @@
  }
  function nextPage(i,dir){return Math.max(0,Math.min(pages.length-1,i+(dir==='prev'?-1:dir==='next'?1:0)))}
  function pageFor(id){const i=pages.findIndex(p=>p.id===id);return i<0?null:i}
+ function boundedViewportY(y,documentHeight,viewportHeight){return Math.max(0,Math.min(Number.isFinite(y)?y:0,Math.max(0,(Number(documentHeight)||0)-(Number(viewportHeight)||0))))}
  function drawProgress(top,height,reduced=false){
   if(reduced||!Number.isFinite(top)||!Number.isFinite(height)||height<=0)return 1;
   return Math.min(1,Math.max(0,(height*.88-top)/(height*.53)));
@@ -83,6 +84,26 @@
    pull=null;removePeek();
    for(const leaf of leaves){leaf.classList.remove('memoria-dragging','memoria-turning','memoria-enter-next','memoria-enter-prev');leaf.style?.removeProperty('--leaf-angle');leaf.style?.removeProperty('--leaf-shift');leaf.style?.removeProperty('--leaf-origin');leaf.style?.removeProperty('--leaf-fold')}
   }
+  // A turn is not a navigation jump. Keep the current camera coordinates; if the
+  // next sheet makes the document shorter, clamp only to its actual scroll range.
+  function keepCamera(work){
+   const y=Number(win.scrollY??win.pageYOffset),x=Number(win.scrollX??win.pageXOffset??0);
+   if(!Number.isFinite(y)||typeof win.scrollTo!=='function')return work();
+   const de=doc.documentElement,body=doc.body;
+   de.classList?.add('memorias-camera-lock');
+   const result=work();
+   const h=Math.max(Number(de.scrollHeight)||0,Number(body?.scrollHeight)||0);
+   const vh=Number(win.innerHeight)||Number(de.clientHeight)||0;
+   const target=h&&vh?boundedViewportY(y,h,vh):y;
+   const now=Number(win.scrollY??win.pageYOffset??y);
+   if(Math.abs(now-target)>.75){
+    try{win.scrollTo({left:x,top:target,behavior:'instant'})}
+    catch{win.scrollTo(x,target)}
+   }
+   // Keep anchoring disabled across the next paint, not a scroll animation.
+   win.requestAnimationFrame(()=>{de.classList?.remove('memorias-camera-lock')});
+   return result;
+  }
   function renderPage(i,{move=true,focus=false,direction=null}={}){
    if(current!=='continuation'||!Number.isInteger(i)||i<0||i>=pages.length)return false;
    clearMotion();position=i;const p=pages[i];doc.documentElement.dataset.memoriaPage=p.group;
@@ -92,6 +113,7 @@
    $('memorias-numero').textContent='Página '+String(i+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
    $('memorias-page-name').textContent=p.name;
    for(const id of Object.values(pageTitles)){const a=$(id);if(a){const on=id===pageTitles[p.group];a.classList.toggle('ativo',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+   const bookLink=$('memorias-livro-menu');if(bookLink){bookLink.classList.remove('ativo');bookLink.removeAttribute('aria-current')}
    const dates=memories.querySelectorAll('[data-livro-dia]');for(const d of dates){const on=d.getAttribute('data-livro-dia')===p.id;d.classList.toggle('memoria-data-ativa',on);if(on)d.setAttribute('aria-current','date');else d.removeAttribute('aria-current')}
    const end=$('livro-fim');if(end)end.hidden=i!==8;
    event('memorias-view-change',{view:'continuation',page:p.id});
@@ -104,9 +126,11 @@
   function go(i,animated=true){
    if(current!=='continuation'||turning||i===position||!Number.isInteger(i)||i<0||i>=pages.length)return false;
    const dir=i>position?'next':'prev',leaf=leaves[position];
-   if(!animated||reduced()){return renderPage(i,{direction:dir})}
+   if(!animated)return renderPage(i,{direction:null}); // direct explicit section choice
+   const turn=()=>keepCamera(()=>renderPage(i,{move:false,direction:dir}));
+   if(reduced())return turn();
    showPeek(i);leaf.classList.remove('memoria-dragging');leaf.style?.setProperty('--leaf-origin',dir==='next'?'left center':'right center');leaf.style?.setProperty('--leaf-angle',dir==='next'?'-74deg':'74deg');leaf.style?.setProperty('--leaf-shift',dir==='next'?'-8%':'8%');leaf.style?.setProperty('--leaf-fold','1');leaf.classList.add('memoria-turning');
-   turning=win.setTimeout(()=>{turning=0;renderPage(i,{direction:dir})},230);return true;
+   turning=win.setTimeout(()=>{turning=0;turn()},230);return true;
   }
   function render(view,{move=true,focus=true,motion=true}={}){
    if(opening){win.clearTimeout(opening);opening=0}open.classList.remove('memorias-abrindo');clearMotion();current=view;doc.documentElement.dataset.memoriaView=view;
@@ -117,7 +141,7 @@
    book.setAttribute('aria-labelledby',view==='cover'?'memorias-capa-titulo':view==='continuation'?'memorias-segunda-titulo':'livro-titulo');
    if(view==='continuation'){renderPage(position,{move:false,focus:false});local.scrollLeft=0}
    else{reader.hidden=memories.hidden=notes.hidden=extras.hidden=true;for(let j=1;j<=8;j++)leaves[j].hidden=true;event('memorias-view-change',{view});event('memorias-extra-change',{id:null})}
-   menu.classList.toggle('ativo',view!=='original');if(view==='original')menu.removeAttribute('aria-current');else menu.setAttribute('aria-current','page');
+   menu.classList.toggle('ativo',view==='cover'||view==='index');if(view==='cover'||view==='index')menu.setAttribute('aria-current','page');else menu.removeAttribute('aria-current');
    if(view==='index'&&motion)animate(index,'memorias-indice-entra');
    if(!move)return;
    const target=view==='original'?(start||main):book;scroll(target,'start',true);
@@ -171,7 +195,7 @@
   render('original',{move:false,focus:false,motion:false});
   return Object.freeze({state:()=>current,page:()=>position,go});
  }
- const api={mount,nextView,drawProgress,swipeDirection,gestureAxis,dragProgress,pages,nextPage,pageFor};
+ const api={mount,nextView,drawProgress,swipeDirection,gestureAxis,dragProgress,pages,nextPage,pageFor,boundedViewportY};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else mount(root.document,root);
 })(typeof globalThis!=='undefined'?globalThis:this);

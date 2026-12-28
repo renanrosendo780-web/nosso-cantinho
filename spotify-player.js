@@ -161,6 +161,7 @@
  const sync=()=>{controller.sync();api?.onEntry();};
  if(typeof MutationObserver==='function')new MutationObserver(maintainPermissions).observe(mount,{childList:true,subtree:true});
  document.addEventListener('cantinho-cinema-active',()=>{api?.stopForCinema();controller.close();});
+ document.addEventListener('cantinho-cabine-active',()=>{api?.stopForCinema();controller.close();});
  toggle.addEventListener('click',()=>controller.toggle());
  button.addEventListener('click',()=>api?.manualPlay());
  // Delegation also covers the continuation's Música link, even when it is

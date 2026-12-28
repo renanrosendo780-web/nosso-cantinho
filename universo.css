@@ -1,0 +1,58 @@
+/* Atlas afetivo: original SVG + native accessible buttons, no network. */
+#universo{--uv-ink:#274564;--uv-paper:#f8efdb;--uv-dark:#142f4c;--uv-gold:#eed49d;max-width:960px;margin:0 auto;color:#efe7d6;text-align:center;padding:24px clamp(10px,3vw,26px) 40px}
+#universo *{box-sizing:border-box}
+#universo[hidden],#universo [hidden]{display:none!important}
+#universo .uv-intro{max-width:630px;margin:0 auto 26px}
+#universo .uv-overline{font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.2em;color:#e7cfa3;margin:0 auto 12px}
+#universo .uv-intro h2{font:400 clamp(35px,8vw,66px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:0 auto 14px;color:#f9ecd2}
+#universo .uv-intro>p:not(.uv-overline){font:400 clamp(15px,3.6vw,18px)/1.65 Georgia,serif;color:#e1ecf7;max-width:510px;margin:auto}
+#universo .uv-caderno{position:relative;max-width:800px;margin:auto;padding:clamp(13px,3vw,25px);background:linear-gradient(115deg,#f7ead2,#fff8e8 35%,#f8efdb 84%,#e5d4b1);box-shadow:0 4px 0 #d9c8a7,0 8px 0 #b3a183,0 11px 0 #345370,0 23px 35px #0d223d94;border:1px solid #c9b99c;border-radius:5px 14px 14px 5px;isolation:isolate}
+#universo .uv-caderno::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:4px;background:repeating-linear-gradient(0deg,#b39b7277 0 2px,transparent 2px 9px);pointer-events:none}
+#universo .uv-topo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 15px;margin:0 auto 13px;text-align:left;color:var(--uv-ink)}
+#universo .uv-small{font:700 9px/1.4 system-ui,sans-serif;letter-spacing:.17em;color:#526b83}
+#universo .uv-topo h3{font:400 clamp(17px,4vw,25px)/1.17 Georgia,serif;letter-spacing:-.02em;margin:7px 0 0;color:var(--uv-ink)}
+#universo .uv-count{display:inline-block;max-width:100%;padding:6px 9px;font:700 12px/1.4 system-ui,sans-serif;white-space:normal;border:1px solid #aebbc5;border-radius:5px;background:#e4edf3;color:#294d6c}
+#universo .uv-cosmos{position:relative;overflow:hidden;width:100%;height:clamp(300px,63vw,455px);isolation:isolate;background:radial-gradient(ellipse at 60% 44%,#314f74aa,transparent 57%),radial-gradient(ellipse at 28% 68%,#45668a65,transparent 48%),linear-gradient(146deg,#10233e,#1b3558 60%,#101e37);border:1px solid #59779a;border-radius:7px;box-shadow:inset 0 0 34px #0b172a75}
+#universo .uv-mapa{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#universo .uv-rotas path{stroke:#86a5c7;stroke-width:1.4;stroke-opacity:.34;stroke-dasharray:4 9;vector-effect:non-scaling-stroke;transition:stroke-opacity .6s ease,stroke-width .6s ease}
+#universo .uv-rotas path.uv-lit{stroke:url(#uv-rota);stroke-width:1.8;stroke-opacity:.91;stroke-dasharray:none}
+#universo .uv-chart-label{position:absolute;color:#b9cce0;pointer-events:none;font:600 clamp(7px,1.5vw,9px)/1.35 system-ui,sans-serif;letter-spacing:.13em;text-align:left}
+#universo .uv-chart-top{top:8px;left:11px}
+#universo .uv-chart-bottom{bottom:8px;left:12px}
+#universo .uv-star{position:absolute;z-index:2;display:grid;grid-template-rows:25px 12px;align-content:center;justify-items:center;gap:0;left:var(--uv-x);top:var(--uv-y);width:44px;height:44px;min-width:44px;min-height:44px;transform:translate(-50%,-50%);padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:#dae8fa;box-shadow:none;cursor:pointer;touch-action:manipulation;transition:background .25s,color .35s;outline:none}
+#universo .uv-star:hover{transform:translate(-50%,-50%);background:#bfd5ee20;box-shadow:none}
+#universo .uv-star:active{transform:translate(-50%,-50%)}
+#universo .uv-star:focus-visible{outline:2px solid #e9d3a9;outline-offset:3px;background:#49749733}
+#universo .uv-star-core{position:relative;display:block;width:24px;height:24px;filter:drop-shadow(0 0 7px #96bcdf99);transition:filter .6s ease,transform .6s ease}
+#universo .uv-star-core::before{content:"";display:block;position:absolute;inset:0;background:#c5daef;clip-path:polygon(50% 0%,61% 35%,98% 50%,61% 65%,50% 100%,39% 65%,2% 50%,39% 35%);transform:rotate(12deg);transition:background .6s ease}
+#universo .uv-star-core::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#f6f2ea;opacity:.9}
+#universo .uv-star-num{font:700 10px/12px system-ui,sans-serif;letter-spacing:.05em;text-shadow:0 1px 4px #061b2d;white-space:nowrap}
+#universo .uv-star.uv-seen{color:#f9ecc9}
+#universo .uv-star.uv-seen .uv-star-core{filter:drop-shadow(0 0 7px #f6cc7baa) drop-shadow(0 0 13px #eecb8790)}
+#universo .uv-star.uv-seen .uv-star-core::before{background:#f0d498}
+#universo .uv-star[aria-pressed="true"]{background:#eecb8730;outline:1px solid #f9e4c0;outline-offset:1px}
+#universo .uv-star[aria-pressed="true"] .uv-star-core{transform:scale(1.18);filter:drop-shadow(0 0 6px #ffe7ae) drop-shadow(0 0 12px #eecb87dd)}
+#universo .uv-sacola{margin-top:15px;background:#fffaf0;border:1px solid #dacbad;border-radius:6px;min-height:185px;padding:clamp(13px,3.2vw,24px);text-align:left;color:var(--uv-ink);box-shadow:0 4px 11px #67553617}
+#universo .uv-hint{display:flex;gap:12px;align-items:flex-start}
+#universo .uv-hint-spark{font:400 31px/1 Georgia,serif;color:#9a7642;flex:none;margin-top:2px}
+#universo .uv-hint h3,#universo .uv-memoria h3{font:400 clamp(25px,5.4vw,34px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:0 0 8px;color:var(--uv-ink)}
+#universo .uv-hint p,#universo .uv-memoria p:not(.uv-etiqueta){font:400 clamp(15px,3.6vw,17px)/1.6 Georgia,serif;color:#2e4c67;margin:0}
+#universo .uv-cartas{min-width:0}
+#universo .uv-memoria{padding:2px 0 13px;margin:0;max-width:620px}
+#universo:not([data-uv-ready="true"]) .uv-memoria+ .uv-memoria{border-top:1px solid #d6c6ac;padding-top:15px}
+#universo[data-uv-ready="true"] .uv-memoria:not([hidden]){animation:uv-folha .4s ease both}
+@keyframes uv-folha{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#universo .uv-memoria .uv-etiqueta{font:700 10px/1.4 system-ui,sans-serif;color:#526f87;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+#universo .uv-chave{display:block;margin:10px 0 0;padding:9px 0 0;border-top:1px solid #dbcdb1;color:#785f39;font:italic 15px/1.45 Georgia,serif}
+#universo .uv-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ded0b6;padding-top:10px;margin-top:10px}
+#universo .uv-status{font:650 11px/1.4 system-ui,sans-serif;color:#466078;max-width:100%;overflow-wrap:anywhere}
+#universo .uv-reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:0;padding:8px 12px;max-width:100%;border:1px solid #9eafbf;border-radius:5px;background:#e5edf2;box-shadow:none;font:650 12px/1.3 system-ui,sans-serif;color:#284e70;white-space:normal;cursor:pointer;text-align:center}
+#universo .uv-reset:hover{transform:none;box-shadow:none;background:#d7e6f0}
+#universo .uv-reset:focus-visible{outline:3px solid #315f88;outline-offset:2px}
+#universo .uv-legenda{font:500 12px/1.55 system-ui,sans-serif;color:#405d79;margin:12px auto 0;max-width:470px;text-align:center}
+#universo .uv-legenda span{color:#7f683b}
+#universo:not([data-uv-ready="true"]) .uv-hint{display:none}
+@media(max-width:360px){#universo{padding-inline:6px}#universo .uv-caderno{padding:12px 9px}#universo .uv-cosmos{height:312px}#universo .uv-sacola{padding:12px}#universo .uv-hint{gap:7px}#universo .uv-chart-label{letter-spacing:.03em;font-size:7px}#universo .uv-topo{gap:7px}}
+@media(prefers-reduced-motion:reduce){#universo .uv-star,#universo .uv-star-core,#universo .uv-star-core::before,#universo .uv-rotas path{transition:none!important}#universo .uv-memoria{animation:none!important}}
+/* The atlas lives inside the light-blue discovery gallery; give its pale title a dark sky. */
+#universo.memoria-extra{background:radial-gradient(ellipse at 20% 12%,#365776 0%,transparent 55%),linear-gradient(145deg,#102b48,#172f4c 70%,#233d60);border:1px solid #42648a;border-radius:18px;box-shadow:0 16px 35px #173d5b20;padding-top:30px;min-width:0}

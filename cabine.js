@@ -1,10 +1,7 @@
-/* Cabine: simulation only. No network, microphone, phone calls, music or autoplay.
-   Future optional personal recordings: after Renan supplies authorized local files,
-   an explicit mapping of ramal -> relative local audio path may be added here.
-   No recordings are currently configured; the narration is a local synthetic voice. */
+/* Cabine: fictional extensions; original personal recording, optional local synthetic narration. No calls, mic or autoplay. */
 (function (global) {
   'use strict';
-  const RAMAIS = Object.freeze(['201','202','203','204','205']);
+  const RAMAIS = Object.freeze(['201','202','203','204','205','206']);
   const normalize = (value) => String(value ?? '').replace(/[^0-9]/g, '').slice(0,3);
   const append = (value, digit) => /^[0-9]$/.test(String(digit)) ? normalize(normalize(value) + digit) : normalize(value);
   const remove = (value) => normalize(value).slice(0,-1);
@@ -56,6 +53,7 @@
     const actions = root.querySelector('.cabine-actions');
     const listen = root.querySelector('[data-cabine-listen]');
     const halt = root.querySelector('[data-cabine-stop]');
+    const recording = root.querySelector('[data-cabine-recording]');
     const messages = Array.from(root.querySelectorAll('[data-cabine-message]'));
     const shortcuts = Array.from(root.querySelectorAll('[data-cabine-extension]'));
     if (!form || !input || !status || !empty || !note || !actions || !listen || !halt) return null;
@@ -78,17 +76,32 @@
       listen.disabled = active || !canSpeak;
       if (!active && current) status.textContent = 'Recado conectado. Você pode continuar lendo.';
     });
+    const personal = () => current?.dataset.cabineMessage === '206' && !!recording;
+    const playing = () => personal() && !recording.paused;
+    function stopRecording() {
+      if (!recording) return;
+      try { recording.pause(); recording.currentTime = 0; } catch {}
+      halt.hidden = true;
+      if (personal()) listen.disabled = false;
+    }
+    function stopAll() { voice.stop(); stopRecording(); }
+    function quietMusic() {
+      try { win.document.dispatchEvent(new win.Event('cantinho-cabine-active')); } catch {}
+    }
     function refreshAudio() {
       canSpeak = voiceAvailable();
       if (!canSpeak) voice.stop();
-      actions.hidden = !current || !canSpeak;
-      listen.disabled = !canSpeak || voice.active();
-      note.textContent = canSpeak
+      const real = personal();
+      actions.hidden = !current || (!real && !canSpeak);
+      listen.disabled = real ? playing() : !canSpeak || voice.active();
+      listen.textContent = real ? '▶ Ouvir minha voz' : '▶ Ouvir narração sintética';
+      halt.hidden = real ? !playing() : !voice.active();
+      note.textContent = real ? 'Gravação pessoal. Você pode pausar, continuar ou desligar a qualquer momento.' : canSpeak
         ? 'A leitura usa somente uma voz sintética local em português. Não é uma gravação pessoal.'
         : 'A voz sintética local em português não está disponível neste aparelho. O recado inteiro está escrito aqui.';
     }
     function clearConnection() {
-      voice.stop();
+      stopAll();
       current = null;
       messages.forEach(m => { m.hidden = true; });
       shortcuts.forEach(b => b.removeAttribute('aria-current'));
@@ -101,7 +114,7 @@
       input.value = result.ramal;
       clearConnection();
       if (!result.ok) {
-        status.textContent = result.reason === 'incomplete' ? 'Digite os três números do ramal.' : 'Ramal não encontrado. Escolha 201 a 205.';
+        status.textContent = result.reason === 'incomplete' ? 'Digite os três números do ramal.' : 'Ramal não encontrado. Escolha 201 a 206.';
         return;
       }
       const article = messages.find(m => m.dataset.cabineMessage === result.ramal);
@@ -111,7 +124,7 @@
       empty.hidden = true;
       root.dataset.cabineConnected = 'true';
       shortcuts.forEach(b => { if (b.dataset.cabineExtension === result.ramal) b.setAttribute('aria-current','true'); });
-      status.textContent = 'Ramal ' + result.ramal + ' conectado ♥ · leia o recado abaixo.';
+      status.textContent = 'Ramal ' + result.ramal + ' conectado ♥ · ' + (personal() ? 'toque para ouvir meu recado.' : 'leia o recado abaixo.');
       refreshAudio();
     }
     function edit(value) {
@@ -127,28 +140,41 @@
     shortcuts.forEach(b => b.addEventListener('click', () => connect(b.dataset.cabineExtension)));
     listen.addEventListener('click', () => {
       if (!current || isHidden()) return;
+      if (personal()) {
+        voice.stop();
+        try { Promise.resolve(recording.play()).catch(() => { refreshAudio(); status.textContent = 'Toque no Play da gravação para ouvir.'; }); }
+        catch { refreshAudio(); status.textContent = 'Toque no Play da gravação para ouvir.'; }
+        return;
+      }
       const copy = current.querySelector('.cabine-message-copy')?.textContent || '';
       if (voice.speak(copy)) status.textContent = 'Lendo com voz sintética local. Você pode parar quando quiser.';
       else { refreshAudio(); status.textContent = 'Não foi possível iniciar a narração. O recado continua disponível por escrito.'; }
     });
-    halt.addEventListener('click', () => voice.stop());
+    halt.addEventListener('click', () => { stopAll(); if (personal()) status.textContent = 'Chamada encerrada. Você pode ouvir de novo.'; });
+    recording?.addEventListener('play', () => {
+      if (!personal() || isHidden()) { stopRecording(); return; }
+      quietMusic(); voice.stop(); refreshAudio(); status.textContent = 'Ouvindo o meu recado para você ♥';
+    });
+    recording?.addEventListener('pause', () => { if (personal()) { refreshAudio(); status.textContent = 'Recado pausado. Continue quando quiser.'; } });
+    recording?.addEventListener('ended', () => { if (personal()) { stopRecording(); refreshAudio(); status.textContent = 'Fim do recado. Eu te amo ♥'; } });
+    recording?.addEventListener('error', () => { if (personal()) { stopRecording(); refreshAudio(); status.textContent = 'Não foi possível carregar a gravação. Tente de novo.'; } });
     synth?.addEventListener?.('voiceschanged', refreshAudio);
-    win.document.addEventListener('visibilitychange', () => { if (win.document.hidden) voice.stop(); });
-    win.document.addEventListener('memorias-view-change', event => { if (event.detail?.view !== 'continuation') voice.stop(); });
-    win.document.addEventListener('memorias-extra-change', event => { if (event.detail?.id !== 'cabine') voice.stop(); });
-    win.addEventListener?.('pagehide', voice.stop);
+    win.document.addEventListener('visibilitychange', () => { if (win.document.hidden) stopAll(); });
+    win.document.addEventListener('memorias-view-change', event => { if (event.detail?.view !== 'continuation' || event.detail?.page !== 'memorias-extras') stopAll(); });
+    win.document.addEventListener('memorias-extra-change', event => { if (event.detail?.id !== 'cabine') stopAll(); });
+    win.addEventListener?.('pagehide', stopAll);
     if (typeof win.MutationObserver === 'function') {
-      const observer = new win.MutationObserver(() => { if (voice.active() && isHidden()) voice.stop(); });
+      const observer = new win.MutationObserver(() => { if ((voice.active() || playing()) && isHidden()) stopAll(); });
       for (let el = root; el; el = el.parentElement) observer.observe(el, {attributes:true, attributeFilter:['hidden','aria-hidden','style','class']});
     }
     if (typeof win.IntersectionObserver === 'function') {
       const observer = new win.IntersectionObserver(entries => {
-        if (entries.some(e => e.target === root && !e.isIntersecting)) voice.stop();
+        if (entries.some(e => e.target === root && !e.isIntersecting)) stopAll();
       });
       observer.observe(root);
     }
     clearConnection();
-    return { connect, stop: voice.stop };
+    return { connect, stop: stopAll };
   }
   const api = Object.freeze({ RAMAIS, normalize, append, remove, resolve, localPortugueseVoice, narrator, mount });
   if (typeof module === 'object' && module.exports) module.exports = api;

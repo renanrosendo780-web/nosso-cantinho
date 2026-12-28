@@ -2,7 +2,7 @@
 [data-memoria-original][hidden],#livro[hidden],#bilhetes[hidden],#memorias-capa[hidden],#livro-indice[hidden],#memorias-segunda[hidden],#livro-leitura[hidden],#livro-leitura-3[hidden]{display:none!important}
 html[data-memoria-view="cover"] #livro,html[data-memoria-view="index"] #livro{min-height:calc(100svh - 55px);padding:clamp(45px,9vw,90px) clamp(10px,3vw,32px) 76px;background:radial-gradient(ellipse at 50% 20%,#3e6591 0%,#1c365d 44%,#10243f 100%);color:#fff0d9}
 html[data-memoria-view="continuation"] #livro{padding-top:clamp(48px,9vw,92px);padding-bottom:70px;background:linear-gradient(180deg,#203d61 0,#182d4c 280px,#1a2c47 95%,#d8e8fc 100%)}
-html:not([data-memoria-view="original"]) #livro-menu{color:#d5edff;background:#4778b53d}
+html:is([data-memoria-view="cover"],[data-memoria-view="index"]) #livro-menu{color:#d5edff;background:#4778b53d}
 #livro .memorias-capa{max-width:520px;margin:0 auto;perspective:1200px;text-align:center}
 #livro .memorias-capa>.livro-kicker{margin-bottom:23px}
 #livro .memorias-livro-fechado{isolation:isolate;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;width:min(78vw,350px);aspect-ratio:3/4;min-height:0;padding:35px 24px 42px 37px;overflow:visible;border:1px solid #7889ad;border-radius:4px 14px 12px 5px;transform-style:preserve-3d;transform-origin:left center;background:repeating-linear-gradient(96deg,#25456b17 0 2px,transparent 2px 5px),repeating-linear-gradient(0deg,#bdcfe411 0 1px,transparent 1px 4px),linear-gradient(135deg,#365e8e,#122a50 73%,#203d67);box-shadow:8px 7px 0 #efe2c5,10px 10px 0 #d3bc95,12px 13px 0 #254c73,0 30px 60px #06172dcc;text-align:center;color:#f8e3b3;cursor:pointer;transition:transform .3s ease;line-height:1}
@@ -42,7 +42,7 @@ html:not([data-memoria-view="original"]) #livro-menu{color:#d5edff;background:#4
 #livro .memorias-segunda>p:not(.livro-kicker){font-size:16px;line-height:1.65;max-width:430px;margin:0 auto 18px;color:#dce6f2}
 #memorias-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:13px 8px;margin:18px auto 0;background:#10284790;border:1px solid #9ac0e343;border-radius:12px}
 #memorias-nav a{display:inline-flex;min-height:44px;padding:10px 13px;border-radius:7px;align-items:center;justify-content:center;color:#f1f7ff;background:#8ebbdf19;font-size:13px;font-weight:650;text-decoration:none;white-space:normal}
-#memorias-nav a:hover,#memorias-nav a.ativo{background:#4979a3;color:#fff}
+#memorias-nav a[aria-current="page"]{background:#4979a3;color:#fff}
 #memorias-nav a[hidden]{display:none!important}
 #livro-leitura,#livro-leitura-3{scroll-margin-top:84px}
 #livro-leitura-3{margin-top:54px;padding-top:28px;border-top:1px solid #aec1d746}
@@ -68,8 +68,8 @@ html[data-memoria-view="cover"] .cabecalho,html[data-memoria-view="index"] .cabe
 .cabecalho #memorias-nav-capa{justify-content:space-between}
 .cabecalho #memorias-nav a,.cabecalho #memorias-nav-capa a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:0 0 auto;padding:10px 13px;border-radius:7px;background:transparent;color:#deeeff;font:650 13px/1.2 system-ui,sans-serif;white-space:nowrap;text-decoration:none}
 .cabecalho #memorias-nav a[hidden]{display:none!important}
-.cabecalho #memorias-nav a[aria-current="page"],.cabecalho #memorias-nav a.ativo{background:#a1c6e62e;color:#fff;border:1px solid #a1c6e64e}
-.cabecalho #memorias-nav a#memorias-livro-menu{background:#c8e4fb22;border:1px solid #a1c6e664;color:#fff;margin-right:4px}
+.cabecalho #memorias-nav a[aria-current="page"]{background:#a1c6e62e;color:#fff;border:1px solid #a1c6e64e}
+.cabecalho #memorias-nav a#memorias-livro-menu{background:transparent;border:0;color:#deeeff;margin-right:4px}
 .cabecalho #memorias-nav-capa a:focus-visible,.cabecalho #memorias-nav a:focus-visible{outline:2px solid #a9d7ff;outline-offset:1px}
 .memorias-page-controls{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:5px;align-items:center;max-width:1120px;margin:3px auto 0;padding:3px 2px 5px;border-top:1px solid #a7bed13f;color:#e6f2ff;min-width:0}
 .memorias-page-controls button{display:flex;align-items:center;justify-content:center;background:#ffffff13!important;color:#d7ecff!important;border:1px solid #a9c7e357!important;border-radius:7px!important;box-shadow:none!important;transform:none!important;min-height:44px;min-width:44px;margin:0;padding:5px;cursor:pointer}
@@ -135,3 +135,10 @@ html[data-memoria-view="continuation"][data-memoria-page="extras"] #memorias-ext
 .memoria-peek-inner img{display:block;object-fit:contain;max-width:80%;width:100%;height:clamp(130px,42vw,260px);margin:0 auto;background:#fffdf4;padding:5px;border:1px solid #d0c2a8}
 .memoria-peek-heart{font:400 75px/1 Georgia,serif;color:#799abd}
 #livro .memoria-leaf.memoria-dragging{user-select:none;-webkit-user-select:none}
+
+/* v4.1: only the actual page is selected, and sheet-turning never smooth-scrolls. */
+html[data-memoria-view="continuation"],html[data-memoria-view="continuation"] body,html.memorias-camera-lock,html.memorias-camera-lock body{scroll-behavior:auto!important;overflow-anchor:none!important}
+html[data-memoria-view="continuation"] #conteudo{overflow-anchor:none}
+.cabecalho #memorias-nav a:not([aria-current="page"]),.cabecalho #memorias-nav a#memorias-livro-menu{background:transparent!important;border:0!important;color:#deeeff!important}
+.cabecalho #memorias-nav a:not([aria-current="page"])::after,.cabecalho #memorias-nav a#memorias-livro-menu::after{width:0!important;opacity:0!important}
+.cabecalho #memorias-nav a[aria-current="page"]::after{width:36%;opacity:1}

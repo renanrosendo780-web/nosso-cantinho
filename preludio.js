@@ -7,11 +7,11 @@ dialog.innerHTML=`
 <div class="cp-body">
 <section id="cp-lock">
  <div class="cp-lock-glow" aria-hidden="true">✧</div><span class="cp-kicker">UMA SURPRESA PARA VOCÊ</span>
- <h2 id="cp-title">Surpresa secreta</h2><p>Uma pequena palavra abre uma noite que preparei para nós.</p>
+ <h2 id="cp-title">Surpresa secreta</h2><p>Tem uma parte do nosso cantinho que eu guardei só para esse momento. Uma palavrinha, e você descobre.</p>
  <form id="cp-form"><label for="cp-code">Palavra secreta</label><input id="cp-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16"><button class="cp-primary" type="submit">Descobrir a surpresa <span aria-hidden="true">→</span></button><p id="cp-error" role="status"></p></form>
 </section>
 <section id="cp-story" hidden aria-labelledby="cp-story-title">
- <span class="cp-kicker" id="cp-step">01 / 04</span><h2 id="cp-story-title">A noite começa aqui.</h2><p id="cp-story-copy" class="cp-story-copy">Espere um pouquinho. Uma estrela está chegando.</p>
+ <span class="cp-kicker" id="cp-step">01 / 04</span><h2 id="cp-story-title">A noite começa aqui.</h2><p id="cp-story-copy" class="cp-story-copy">Espera um pouquinho. Até uma estrela quis vir participar desta surpresa.</p>
  <div class="cp-stage-wrap"><canvas id="cp-stage" width="720" height="760" role="img" aria-label="Árvore em caracteres e estrelas"></canvas>
  <button id="cp-gift" class="cp-art-hit cp-gift-hit" type="button" aria-label="Abrir presente vermelho" hidden><span class="cp-hit-label">ABRIR PRESENTE</span></button>
  <button id="cp-bouquet" class="cp-art-hit cp-bouquet-hit" type="button" aria-label="Receber o buquê de flores azuis" hidden><span class="cp-hit-label">PEGAR BUQUÊ</span></button>
@@ -30,7 +30,7 @@ dialog.innerHTML=`
   <div class="cp-screen"><video id="cp-film" controls playsinline preload="none" aria-label="Nosso filme de memórias"><track id="cp-captions" kind="captions" srclang="pt-BR" label="Português (Brasil)">Seu navegador não consegue reproduzir o vídeo.</video></div>
   <div class="cp-auditorium" aria-hidden="true"><div class="cp-seats cp-seats-back"><i></i><i></i><i></i><i></i><i></i></div><div class="cp-seats cp-seats-front"><i></i><i></i><i></i><i></i><i></i></div><div class="cp-audience" hidden><div class="cp-person"><span class="cp-arm"></span><span class="cp-pop"></span></div></div></div>
  </div>
- <p id="cp-media-status" role="status">Toque em reproduzir quando estiver pronta.</p>
+ <p id="cp-media-status" role="status">Quando estiver pronta, aperta o play. Espero que, vendo tudo de novo, você sinta um pouquinho do que eu senti.</p>
  <div class="cp-room-tools"><button id="cp-fullscreen" class="cp-primary" type="button"><svg height="18" width="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg> Ampliar</button><button id="cp-toggle" class="cp-secondary" type="button" aria-pressed="false">Ligar plateia</button><button id="cp-media-retry" class="cp-secondary" type="button" hidden>Tentar novamente</button></div>
  <button id="cp-back" class="cp-text-button" type="button">← Rever a entrada do cinema</button>
 </section>
@@ -43,14 +43,14 @@ function link(id,text){let a=document.createElement('a');a.href='#'+id;a.id=id;a
 const pre=link('cp-prelude','Surpresa secreta'),cine=link('cp-cinema','Cinema');cine.hidden=true;
 let opener=null,audience=false,phase='',elapsed=0,last=0,raf=0,lastDraw=0,expanded=false;
 const story={
- tree:['01 / 04','A noite começa aqui.','Uma estrela está chegando.','A árvore está sendo criada, letra por letra.','Árvore de Natal em formação'],
- gift:['01 / 04','Para você, amor da minha vida','A estrela encontrou seu lugar.','Toque no presente vermelho.','Árvore pronta e presente vermelho que pula'],
- cat:['02 / 04','Olha quem veio…','O pequeno ajudante do Natal apareceu.','Espere o gatinho terminar de sair da caixa.','Gato cinza com laço vermelho saindo do presente'],
- bouquet:['02 / 04','Flores que não murcham','Azuis, da sua cor preferida.','Toque no buquê para recebê-lo.','Gato em caracteres oferecendo flores azuis'],
- ticketOffer:['03 / 04','Mais uma surpresa','O gatinho tem algo especial.','Ele está preparando o seu ingresso.','Gato trazendo ingresso'],
- ticket:['03 / 04','Um convite só nosso','Dois lugares para assistir à nossa história.','Pegue o ingresso para ir ao cinema.','Gatinho segurando ingresso dourado'],
- lobby:['04 / 04','Chegamos ao cinema','Jarvis está esperando na bilheteria.','Entregue seu ingresso para entrar.','Fachada de cinema e Jarvis na bilheteria'],
- admission:['04 / 04','Ingresso em validação…','Jarvis vai abrir as portas para nós.','Boa sessão!','Animação de entrega do ingresso a Jarvis e entrada do casal']
+ tree:['01 / 04','A noite começa aqui.','Uma estrela está vindo de longe. Vamos ver onde ela vai parar?','A árvore está sendo criada, letra por letra.','Árvore de Natal em formação'],
+ gift:['01 / 04','Para você, amor da minha vida','A estrela encontrou seu lugar, e tem algo ali embaixo esperando por você. Parece que não consegue ficar quieto, kkk.','Toque no presente vermelho.','Árvore pronta e presente vermelho que pula'],
+ cat:['02 / 04','Olha quem veio…','Eu tinha um ajudante bem pequenininho para entregar essa surpresa. Olha só quem resolveu sair da caixa!','Espere o gatinho terminar de sair da caixa.','Gato cinza com laço vermelho saindo do presente'],
+ bouquet:['02 / 04','Flores que não murcham','Flores azuis, porque eu adoro lembrar das pequenas coisas que fazem você feliz. Estas são para guardar para sempre.','Toque no buquê para recebê-lo.','Gato em caracteres oferecendo flores azuis'],
+ ticketOffer:['03 / 04','Mais uma surpresa','O gatinho ainda está escondendo uma coisa. Calma, ele fez questão de entregar pessoalmente.','Ele está preparando o seu ingresso.','Gato trazendo ingresso'],
+ ticket:['03 / 04','Um convite só nosso','Dois lugares, um filme e um monte de momentos nossos. Tem risada, abraço e tudo aquilo que merece ser lembrado.','Pegue o ingresso para ir ao cinema.','Gatinho segurando ingresso dourado'],
+ lobby:['04 / 04','Chegamos ao cinema','A sessão é nossa. Até o Jarvis ficou responsável por conferir o nosso ingresso. Que privilégio, né?','Entregue seu ingresso para entrar.','Fachada de cinema e Jarvis na bilheteria'],
+ admission:['04 / 04','Ingresso em validação…','Daqui a pouco as luzes ficam baixinhas. O que vem depois é um pedacinho de tudo que vivemos.','Boa sessão!','Animação de entrega do ingresso a Jarvis e entrada do casal']
 };
 function syncMedia(){media.sync(state.get(),dialog.open&&!document.hidden)}
 function send(ev,val){state.send(ev,val);render()}
@@ -97,7 +97,7 @@ q('#cp-back').addEventListener('click',()=>send('prelude'));
 q('#cp-toggle').addEventListener('click',()=>{audience=!audience;render()});
 film.addEventListener('play',roomMusic);
 film.addEventListener('error',()=>{status.textContent='Não consegui carregar o filme. Confira a conexão e tente novamente.';retry.hidden=false});
-film.addEventListener('loadedmetadata',()=>{status.textContent='Tudo pronto. Boa sessão ♡';retry.hidden=true});
+film.addEventListener('loadedmetadata',()=>{status.textContent='Boa sessão, meu amor. Que o filme te faça sorrir, lembrar e sentir o quanto esses dias significam pra mim. ♡';retry.hidden=true});
 retry.addEventListener('click',()=>{if(media.retry()){retry.hidden=true;status.textContent='Carregando o filme…'}});
 function expandFallback(){expanded=!expanded;dialog.classList.toggle('cp-expanded',expanded);q('#cp-fullscreen').textContent=expanded?'Reduzir':'Ampliar';if(expanded)film.scrollIntoView({block:'center',behavior:reduced.matches?'auto':'smooth'})}
 q('#cp-fullscreen').addEventListener('click',()=>{

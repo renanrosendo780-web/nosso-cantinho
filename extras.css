@@ -21,3 +21,10 @@
 #memorias-extras .extras-after a:hover{background:#dfeefe}
 @media(max-width:700px){#memorias-extras{padding-inline:10px}#memorias-extras .extras-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#memorias-extras .extras-tab{padding:12px 11px;min-height:107px}#memorias-extras .extras-tab svg{width:28px;height:28px;margin-bottom:5px}#memorias-extras .extras-tab small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#memorias-extras .extras-tab{transition:none}#memorias-extras .extras-tab:hover{transform:none}}
+
+/* The expanded discovery index is compact and never changes the first chapter. */
+#memorias-extras .extras-tabs{gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#memorias-extras .extras-tab{min-height:100px;padding:12px 13px;justify-content:flex-start;gap:2px}
+#memorias-extras .extras-tab svg{flex:none;width:26px;height:26px;margin-bottom:5px}
+#memorias-extras .extras-tab small{margin-top:4px}
+@media(max-width:700px){#memorias-extras .extras-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#memorias-extras .extras-tab{min-height:90px;padding:10px 9px}#memorias-extras .extras-tab strong{font-size:13px}#memorias-extras .extras-tab small{font-size:11px;line-height:1.3}}

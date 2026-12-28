@@ -4,8 +4,8 @@
  const TAU=Math.PI*2,PI=Math.PI;
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
  const finite=v=>typeof v==='number'&&Number.isFinite(v);
- const choices=Object.freeze(['bouquet','ticket','show','frame']);
- const labels=Object.freeze({bouquet:'Modelo 3D ilustrativo do primeiro buquê',ticket:'Modelo 3D ilustrativo de um ingresso de cinema',show:'Modelo 3D ilustrativo de um microfone do show',frame:'Modelo 3D ilustrativo de uma moldura de exposição'});
+ const choices=Object.freeze(['bouquet','ticket','show','frame','clock','dance','gift']);
+ const labels=Object.freeze({bouquet:'Modelo 3D ilustrativo do primeiro buquê',ticket:'Modelo 3D ilustrativo de um ingresso de cinema',show:'Modelo 3D ilustrativo de um microfone do show',frame:'Modelo 3D ilustrativo de uma moldura de exposição',clock:'Modelo 3D simbólico de um relógio antigo',dance:'Modelo 3D simbólico de duas sapatilhas de dança',gift:'Modelo 3D simbólico de uma caixa de Natal'});
  const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,n)=>a.map(v=>v*n),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
  const norm=v=>{const n=Math.hypot(...v)||1;return mul(v,1/n)};
  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -61,7 +61,71 @@
   ];for(let index=0;index<polys.length;index++){const [p,color]=polys[index];f.push(face(p.map(a=>[...a,-.009+index*.003]),color));}
   f.push(...ellipsoid([.53,.54,.024],.19,.19,.012,'#f0cd83',0,18,5));return f;
  }
- const builders={bouquet,ticket,show,frame},cache={};
+ function clock(){const f=[],gold='#d5b781',navy='#294d70',cream='#eddfbd';
+  // A layered solid clock face, scalloped brass bells, double legs, and raised hands.
+  f.push(...cylinder([0,0,-.39],[0,0,.18],1.33,1.33,navy,32));
+  f.push(...cylinder([0,0,.17],[0,0,.26],1.37,1.34,gold,32));
+  f.push(...cylinder([0,0,.26],[0,0,.298],1.19,1.19,'#7c8ea1',32));
+  f.push(...cylinder([0,0,.298],[0,0,.315],1.10,1.10,cream,36));
+  for(let i=0;i<12;i++){const a=i*TAU/12,r=.94,x=r*Math.sin(a),y=r*Math.cos(a),h=i%3===0?.19:.105;
+   f.push(...box([0,0,.328],i%3===0?.078:.045,h,.016,navy).map(q=>face(q.pts.map(p=>[x+p[0]*Math.cos(-a)-p[1]*Math.sin(-a),y+p[0]*Math.sin(-a)+p[1]*Math.cos(-a),p[2]]),q.color)));
+  }
+  // Decorative 10:10; not a recorded time of the memory.
+  for(const [a,l,w] of [[-PI/3,.57,.11],[PI/3,.8,.065]]){const t=[Math.sin(a)*l,Math.cos(a)*l,.35];
+   f.push(...cylinder([0,0,.35],t,w/2,w/2,navy,6));
+  }
+  f.push(...cylinder([0,0,.35],[0,0,.39],.10,.085,gold,12));
+  for(const sign of [-1,1]){
+   f.push(...cylinder([sign*.72,1.02,-.03],[sign*.91,1.3,-.02],.065,.065,gold,8));
+   f.push(...ellipsoid([sign*.97,1.37,-.02],.40,.23,.27,gold,sign*-.49,12,6));
+   f.push(...cylinder([sign*.61,-1.11,-.05],[sign*.91,-1.56,-.05],.08,.12,gold,10));
+  }
+  f.push(...cylinder([0,1.3,-.02],[0,1.63,-.02],.055,.055,gold,8),...ellipsoid([0,1.66,-.02],.12,.065,.095,gold,0,10,5));
+  return f;
+ }
+ function dance(){const f=[],pink='#dca9af',blush='#efc9c5',satin='#bd849a',dark='#af7988';
+  // Two original beveled fabric slippers. Rotated solids with feet-shaped lofts, soles,
+  // inset openings, satin edge and curled ribbons; not a reconstruction of any outfit.
+  const shoe=()=>{
+   const q=[],outline=[[-.23,-1.01],[-.42,-.91],[-.45,-.55],[-.38,-.12],[-.48,.35],[-.49,.75],[-.29,1.05],[0,1.14],[.29,1.05],[.49,.75],[.48,.35],[.38,-.12],[.44,-.55],[.42,-.91],[.23,-1.01]];
+   q.push(...extrude(outline,-.19,.12,'#b8838d'));
+   // Loft from sole to narrower vamp surface; separate front/back heel regions.
+   const ys=[-1.00,-.89,-.57,-.20,.12,.52,.83,1.04,1.10],ws=[.25,.4,.42,.36,.41,.48,.43,.28,.10],zs=[-.045,.12,.15,.12,.19,.25,.24,.11,-.05];
+   const rings=ys.map((y,i)=>Array.from({length:12},(_,j)=>{const a=TAU*j/12;return [Math.cos(a)*ws[i],y,-.17+Math.max(0,Math.sin(a))*(zs[i]+.17)]}));
+   for(let i=0;i<rings.length-1;i++)for(let j=0;j<12;j++){const k=(j+1)%12;q.push(face([rings[i][j],rings[i][k],rings[i+1][k],rings[i+1][j]],i>4?blush:pink))}
+   // Oval opening and raised satin edge; upper deep-toned lining.
+   q.push(...ellipsoid([0,-.43,.155],.235,.44,.055,dark,0,16,6));
+   q.push(...ellipsoid([0,-.43,.201],.17,.35,.014,'#8c6578',0,16,5));
+   for(let j=0;j<12;j++){const a=TAU*j/12,b=TAU*(j+1)/12;q.push(...cylinder([Math.cos(a)*.227,-.43+Math.sin(a)*.43,.21],[Math.cos(b)*.227,-.43+Math.sin(b)*.43,.21],.021,.021,blush,5))}
+   // Tiny bow and soft ribbons lifted in three dimensions.
+   q.push(...ellipsoid([0,.21,.29],.09,.06,.045,satin,0,8,5),...ellipsoid([-.13,.22,.29],.13,.055,.024,blush,-.3,8,5),...ellipsoid([.13,.22,.29],.13,.055,.024,blush,.3,8,5));
+   for(const sign of [-1,1]){
+    let r=[];for(let i=0;i<=12;i++){const t=i/12,rX=sign*(.30+.35*Math.sin(PI*t)),rY=-.72-.67*t,rZ=.20+.35*Math.sin(TAU*t);r.push([[rX-.055,rY,rZ],[rX+.055,rY,rZ+.025*Math.sin(PI*t)]])}
+    for(let i=0;i<r.length-1;i++)q.push(face([...r[i],r[i+1][1],r[i+1][0]],i%2?blush:pink));
+   }
+   return q;
+  };
+  for(const [dx,dy,dz,angle]of [[-.57,.12,.06,.28],[.60,-.02,-.04,-.30]])for(const item of shoe())f.push(face(item.pts.map(p=>[dx+p[0]*Math.cos(angle)-p[1]*Math.sin(angle),dy+p[0]*Math.sin(angle)+p[1]*Math.cos(angle),p[2]+dz]),item.color));
+  return f;
+ }
+ function gift(){const f=[],blue='#416f9d',light='#7095bb',ribbon='#e7c589',dark='#b79254';
+  // Solid lidded box and wrapping ribbons over the four sides and lid.
+  f.push(...box([0,-.28,0],2.30,1.91,1.72,blue),...box([0,.79,0],2.48,.30,1.90,light));
+  for(const sign of [-1,1]){f.push(...box([0,-.28,sign*.866],.34,1.91,.023,ribbon),...box([sign*1.156,-.28,0],.022,1.91,.34,ribbon));}
+  for(const sign of [-1,1]){f.push(...box([0,.79,sign*.956],.34,.30,.02,ribbon),...box([sign*1.246,.79,0],.02,.30,.34,ribbon));}
+  f.push(...box([0,.953,0],.34,.018,1.90,ribbon),...box([0,.967,0],2.48,.018,.34,ribbon));
+  // Volumetric satin bow loops and trailing ends. Four loops curve upward from the knot.
+  for(const sign of [-1,1]){
+   for(const z0 of [-.17,.18]){let loop=[];for(let j=0;j<=18;j++){const t=TAU*j/18;const x=sign*(.08+.53*(1-Math.cos(t))),y=1.00+.28*Math.sin(t/2)+.15*Math.sin(t),z=z0+.09*Math.sin(t);loop.push([[x,y-.058,z-.065],[x,y+.058,z+.065]])}
+    for(let j=0;j<18;j++){f.push(face([...loop[j],loop[j+1][1],loop[j+1][0]],j%3===0?dark:ribbon))}
+   }
+   f.push(face([[sign*.08,.994,-.05],[sign*.97,.972,.60],[sign*.58,.982,.68],[sign*.82,.972,.82],[sign*.05,1.0,.23]],ribbon));
+  }
+  f.push(...ellipsoid([0,1.10,0],.24,.16,.22,ribbon,0,14,8));
+  return f;
+ }
+ function nextDiscovery(current,visited){const start=choices.indexOf(current),seen=new Set(visited||[]);for(let offset=1;offset<=choices.length;offset++){const id=choices[(start+offset)%choices.length];if(!seen.has(id))return id;}return choices[(start+1)%choices.length];}
+ const builders={bouquet,ticket,show,frame,clock,dance,gift},cache={};
  function model(id){if(!choices.includes(id))return [];return cache[id]??(cache[id]=builders[id]());}
  function transform(p,state){const cy=Math.cos(state.yaw),sy=Math.sin(state.yaw),cx=Math.cos(state.pitch),sx=Math.sin(state.pitch);const x=p[0]*cy+p[2]*sy,z=p[2]*cy-p[0]*sy;return [x,p[1]*cx-z*sx,p[1]*sx+z*cx];}
  function project(mesh,state,width,height){const camera=8,transformed=mesh.map(f=>({color:f.color,pts:f.pts.map(p=>transform(p,state))}));
@@ -99,15 +163,24 @@
   ctx.beginPath();ctx.ellipse(w/2,h*.89,w*.27,h*.065,0,0,TAU);ctx.fillStyle='#0b1e35';ctx.fill();ctx.beginPath();ctx.ellipse(w/2,h*.87,w*.26,h*.055,0,0,TAU);ctx.fillStyle='#bed2de';ctx.globalAlpha=.38;ctx.fill();ctx.globalAlpha=1;
   rasterize(ctx,project(model(id),state,w,h),w,h);
  }
- function mount(root){if(!root||root.dataset.muMounted)return null;const canvas=root.querySelector('.mu-canvas'),controls=root.querySelector('.mu-controls'),fallback=root.querySelector('.mu-fallback'),buttons=[...root.querySelectorAll('[data-mu-choice]')],stories=[...root.querySelectorAll('[data-mu-story]')];if(!canvas||!controls||buttons.length!==4)return null;
+ function mount(root){if(!root||root.dataset.muMounted)return null;const canvas=root.querySelector('.mu-canvas'),controls=root.querySelector('.mu-controls'),fallback=root.querySelector('.mu-fallback'),buttons=[...root.querySelectorAll('[data-mu-choice]')],stories=[...root.querySelectorAll('[data-mu-story]')];if(!canvas||!controls||buttons.length!==choices.length||stories.length!==choices.length)return null;
   let ctx=null;try{ctx=canvas.getContext('2d')}catch{};root.dataset.muMounted='true';
   let selected='bouquet',rotation=defaults(),drag=null,renderPending=false;
+  const visited=new Set(),discovery=root.querySelector('[data-mu-discovery]'),progress=root.querySelector('[data-mu-progress]'),discover=root.querySelector('[data-mu-discover]');
+  if(discovery)discovery.hidden=false;
   const visible=()=>!root.closest('[hidden]');
   const rerender=()=>{renderPending=false;if(ctx&&visible())draw(ctx,selected,rotation,canvas.width,canvas.height)};
   const request=()=>{if(visible()&&!renderPending){renderPending=true;if(typeof global.requestAnimationFrame==='function')global.requestAnimationFrame(rerender);else rerender()}};
-  function select(id){if(!choices.includes(id))return false;selected=id;rotation=defaults();buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.muChoice===id)));stories.forEach(a=>a.hidden=a.dataset.muStory!==id);canvas.setAttribute('aria-label',labels[id]);request();return true;}
+  function select(id){if(!choices.includes(id))return false;selected=id;rotation=defaults();visited.add(id);
+   buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.muChoice===id));b.dataset.muVisited=String(visited.has(b.dataset.muChoice));});
+   stories.forEach(a=>{a.hidden=a.dataset.muStory!==id;if(a.hidden){a.querySelector?.('.mu-symbol')?.removeAttribute('open')}});
+   if(progress)progress.textContent=visited.size===choices.length?'Todas as 7 peças exploradas ♡':'Peças exploradas: '+visited.size+' de '+choices.length;
+   if(discover)discover.textContent=visited.size===choices.length?'✧ Revisitar próxima peça':'✧ Descobrir outra peça';
+   canvas.setAttribute('aria-label',labels[id]);request();return true;}
   function act(name){rotation=action(rotation,name);request()}
   buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.muChoice)));
+  function discoverNext(){return select(nextDiscovery(selected,visited))}
+  discover?.addEventListener('click',discoverNext);
   controls.addEventListener('click',e=>{const btn=e.target.closest('[data-mu-action]');if(btn)act(btn.dataset.muAction)});
   if(ctx){canvas.addEventListener('keydown',e=>{const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Home:'reset'};if(keys[e.key]){e.preventDefault();act(keys[e.key])}});
    canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button>0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.classList.add('mu-dragging');try{canvas.setPointerCapture(e.pointerId)}catch{}});
@@ -118,9 +191,9 @@
   root.ownerDocument?.addEventListener('memorias-view-change',e=>{if(e.detail?.view==='continuation')request()});
   root.ownerDocument?.addEventListener('memorias-extra-change',e=>{if(e.detail?.id==='museu')request()});
   select(selected);
-  return {select,act,get state(){return {selected,...rotation}}};
+  return {select,act,discoverNext,get state(){return {selected,...rotation,visited:[...visited]}}};
  }
- const api={choices,labels,model,project,triangulate,draw,defaults,rotateState,action,mount};
+ const api={choices,labels,model,project,triangulate,draw,defaults,rotateState,action,nextDiscovery,mount};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else if(typeof document!=='undefined'){const start=()=>mount(document.getElementById('museu'));if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
 })(typeof globalThis!=='undefined'?globalThis:this);
