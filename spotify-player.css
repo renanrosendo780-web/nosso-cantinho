@@ -23,3 +23,17 @@
 .nosso-spotify-note {margin-top:8px;}
 @media(max-width:380px) {#nossa-musica{width:calc(100vw - 76px);} #nosso-spotify-panel{max-height:60dvh;padding:10px;}}
 @media(prefers-reduced-motion:reduce){.nosso-spotify-chevron{transition:none;}}
+
+/* Explicit dismissal is separate from the expand/collapse button. */
+#nossa-musica[hidden]{display:none!important}
+#nosso-spotify-toggle{padding-right:60px}
+#nosso-spotify-dismiss{
+ position:absolute;right:8px;top:8px;z-index:4;
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;
+ padding:0;border:1px solid #c5daf6;background:#edf5ff;color:#153976;
+ border-radius:50%;font:500 28px/1 system-ui,sans-serif;cursor:pointer;
+ touch-action:manipulation;box-shadow:0 3px 12px #102b5b28;
+}
+#nosso-spotify-dismiss:hover{background:#d7e6fa}
+#nosso-spotify-dismiss:active{background:#c5daf6}
+#nosso-spotify-dismiss:focus-visible{outline:3px solid #729ef0;outline-offset:2px}

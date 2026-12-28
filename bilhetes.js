@@ -28,13 +28,5 @@
  }
  const top=root.querySelector('#bilhetes-topo');
  if(top)top.addEventListener('click',e=>{e.preventDefault();root.scrollIntoView({behavior:g.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});button?.focus({preventScroll:true})});
- if(nav){
-  const navLinks=Array.from(document.querySelectorAll('#memorias-nav a[href^="#"]'));
-  const update=()=>{raf=0;const bounds=root.getBoundingClientRect(),inside=!root.hidden&&bounds.top<g.innerHeight*.4&&bounds.bottom>g.innerHeight*.35;
-   if(inside){navLinks.forEach(a=>a.classList.toggle('ativo',a===nav));nav.setAttribute('aria-current','location')}
-   else{nav.removeAttribute('aria-current');nav.classList.remove('ativo')}
-  };
-  const schedule=()=>{if(!raf)raf=g.requestAnimationFrame(update)};
-  g.addEventListener('scroll',schedule,{passive:true});g.addEventListener('resize',schedule);schedule();
- }
+
 })(typeof window==='object'?window:globalThis);
