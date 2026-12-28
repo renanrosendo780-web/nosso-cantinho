@@ -34,6 +34,7 @@
    fail:fallback,
    onEntry:automatic,
    pause(){if(controller&&ready)try{controller.pause();}catch{}},
+   stopForCinema(){attempted=true;if(controller&&ready)try{controller.pause();}catch{};if(failed)env.mountFallback(embedURL);},
    manualPlay(){if(!failed&&ready&&env.isEntered()){attempted=true;try{controller.play();env.status('Aguarde o Spotify ou toque no Play do player.');}catch{env.status('Toque no Play do Spotify para ouvir.');}}}
   };
  }
@@ -59,7 +60,7 @@
  let api=null;
  function initPlayer(){
   const env={
-   isEntered:entered,
+   isEntered:()=>entered()&&!document.querySelector('#cp-dialog[open] #cp-room:not([hidden])'),
    status:text=>status.textContent=text,
    setButton:enabled=>button.disabled=!enabled,
    mountFallback:url=>{
@@ -86,6 +87,7 @@
   load:initPlayer,pause:()=>api?.pause()
  });
  const sync=()=>{controller.sync();api?.onEntry();};
+ document.addEventListener('cantinho-cinema-active',()=>{api?.stopForCinema();controller.close();});
  toggle.addEventListener('click',()=>controller.toggle());
  button.addEventListener('click',()=>api?.manualPlay());
  document.querySelectorAll('a[href="#nossa-musica"]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();controller.expand();toggle.focus();}));

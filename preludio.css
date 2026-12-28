@@ -1,0 +1,51 @@
+/* Only the isolated prelúdio dialog and two menu links. */
+#cp-cinema[hidden],#cp-dialog [hidden]{display:none!important}
+#cp-dialog{padding:0;border:1px solid #72958c55;border-radius:24px;max-width:min(94vw,680px);width:100%;max-height:92dvh;overflow:auto;color:#fff3d1;background:radial-gradient(ellipse at 50% 4%,#173c40 0%,#121e31 54%,#0a101c 100%);box-shadow:0 20px 110px #000b;font-family:Georgia,serif;text-align:center;overscroll-behavior:contain}
+#cp-dialog::backdrop{background:#060d21c9;backdrop-filter:blur(8px)}
+#cp-dialog *{box-sizing:border-box}
+#cp-dialog .cp-body{padding:clamp(18px,4vw,34px);position:relative;isolation:isolate}
+#cp-dialog .cp-close{position:sticky;top:10px;margin:0 10px 0 auto;z-index:4;display:block;background:#192e37;border:1px solid #708a87;color:#fff;border-radius:50%;height:44px;width:44px;cursor:pointer;font:24px sans-serif}
+#cp-dialog h2{font:normal clamp(26px,7vw,46px)/1.05 Georgia,serif;color:#fff5d9;margin:8px 0 14px;letter-spacing:-.025em;text-shadow:0 0 18px #ffce7955}
+#cp-dialog p{font:normal 16px/1.5 Georgia,serif;color:#e3e8df;margin:10px auto;max-width:420px}
+#cp-dialog .cp-kicker{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#ffdc90}
+#cp-dialog .cp-rule{height:1px;background:linear-gradient(90deg,transparent,#eac278a0,transparent);margin:18px auto;width:80%}
+#cp-dialog button:not(.cp-close){font:600 14px/1.4 system-ui,sans-serif;border:1px solid #e9c79e80;min-height:44px;border-radius:14px;background:#253d41;color:#ffedc5;margin:7px;padding:9px 15px;cursor:pointer}
+#cp-dialog button:focus-visible,#cp-dialog input:focus-visible{outline:3px solid #ffce72;outline-offset:3px}
+#cp-dialog input{display:block;width:min(100%,300px);margin:24px auto 8px;padding:13px;border:1px solid #91bbab;background:#071725;color:#fff;border-radius:12px;text-align:center;letter-spacing:.16em;font-size:16px}
+#cp-dialog #cp-error{color:#ffd5d8;min-height:24px;font-size:14px}
+#cp-dialog .cp-art{width:100%;display:block;height:auto;border-radius:18px;border:1px solid #bcc8a235;background:#0e1020;box-shadow:0 8px 35px #0005}
+#cp-dialog .cp-tree-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:4px}
+#cp-dialog .cp-package{position:relative;width:min(100%,290px);margin:14px auto 0;padding-top:140px;display:flex;flex-direction:column;align-items:center;isolation:isolate}
+#cp-dialog .cp-gift{position:relative;width:100%;border:0!important;background:transparent!important;margin:0!important;padding:0!important;color:#ffe7af!important;font:normal 13px/1.1 ui-monospace,monospace!important;z-index:4}
+#cp-dialog .cp-gift pre{white-space:pre;margin:0;font:600 clamp(12px,3.6vw,16px)/1.2 ui-monospace,monospace;color:#e9b974;letter-spacing:0;text-shadow:0 0 11px #a73e25}
+#cp-dialog .cp-boxbody{background:linear-gradient(90deg,#6f2734,#952f46 46%,#9c6c39 47%,#9c6c39 54%,#952f46 55%,#6f2734);padding:8px 0;border-radius:4px 4px 9px 9px;border:1px solid #eac57b}
+#cp-dialog .cp-lid{display:block;background:#993b45;border:1px solid #eac57b;padding:5px;border-radius:5px;font:600 15px/1 ui-monospace,monospace;color:#ffdc94;transform-origin:20% 50%;transition:transform .65s cubic-bezier(.2,.75,.22,1);position:absolute;left:0;right:0;top:-25px;height:28px;z-index:5}
+#cp-dialog .cp-package.cp-open .cp-lid{transform:translate(-12px,-118px) rotate(-12deg)}
+#cp-dialog .cp-cat{position:absolute;top:6px;left:50%;width:78%;transform:translate(-50%,92px);opacity:0;transition:transform .65s ease,opacity .4s;z-index:1}
+#cp-dialog .cp-open .cp-cat{opacity:1;transform:translate(-50%,0)}
+#cp-dialog #cp-cat-head{width:100%;height:auto;display:block}
+#cp-dialog .cp-paw{position:absolute;top:73px;right:3%;display:block;opacity:0;transform:translate(-30px,25px) rotate(-7deg);transition:opacity .4s .5s,transform .5s .5s;z-index:6;font:600 14px ui-monospace,monospace;color:#f4e0cb;background:#33434b;padding:4px;border-radius:50%}
+#cp-dialog .cp-open .cp-paw{opacity:1;transform:none}
+#cp-dialog .cp-offer{position:absolute;right:-3px;top:64px;z-index:7;background:#ffe8bd!important;color:#352b20!important;font:800 11px/1.25 ui-monospace,monospace!important;transform:rotate(8deg);border:2px dashed #9c6b32!important;box-shadow:0 0 20px #ffe78b66}
+#cp-dialog .cp-ticket{background:linear-gradient(140deg,#fff1c9,#e2c394);color:#392818;padding:28px 14px;margin:18px auto 4px;border:2px dashed #a67542;box-shadow:0 7px 40px #c8a65855;border-radius:14px;animation:cp-reveal .65s ease both;max-width:400px}
+#cp-dialog .cp-ticket h2,#cp-dialog .cp-ticket p{color:#392818;text-shadow:none}
+#cp-dialog .cp-ticket .cp-kicker{color:#7a532d}
+#cp-dialog .cp-screen{width:100%;aspect-ratio:16/9;display:grid;place-items:center;border:4px solid #c7c9d1;border-radius:7px;box-shadow:0 0 48px #5a9edc55;background:radial-gradient(#344155,#141b25);overflow:hidden}
+#cp-dialog .cp-screen p{text-shadow:0 1px 5px #000;margin:10px}
+#cp-dialog .cp-audience{display:flex;align-items:flex-end;justify-content:center;height:80px;margin:-25px auto 4px;position:relative;pointer-events:none}
+#cp-dialog .cp-person{position:relative;background:#000;width:100px;height:55px;border-radius:50px 50px 8px 8px;box-shadow:0 3px 14px #0009}
+#cp-dialog .cp-person:before{content:'';width:42px;height:44px;border-radius:50%;position:absolute;bottom:42px;left:30px;background:#000}
+#cp-dialog .cp-arm{position:absolute;right:-12px;bottom:10px;width:36px;height:13px;border-radius:10px;background:#000;transform-origin:left;animation:cp-popcorn 2.8s ease-in-out infinite}
+#cp-dialog .cp-pop{position:absolute;right:-23px;bottom:0;width:22px;height:29px;background:#000;clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}
+#cp-dialog .cp-pop:before{content:'✦';color:#000;font-size:21px;position:absolute;top:-13px}
+#cp-dialog .cp-dot {color:#ffdc91;font-family:monospace}
+#cp-dialog .cp-small{font:12px/1.45 system-ui,sans-serif;color:#b9c9c9}
+#cp-dialog .cp-small a{color:#ffdf9c;text-decoration:underline}
+@keyframes cp-popcorn{0%,60%,100%{transform:rotate(0)}25%,40%{transform:rotate(-65deg)}}
+@keyframes cp-reveal{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cp-dialog *,#cp-dialog *::before,#cp-dialog *::after{animation:none!important;transition:none!important}}
+
+#cp-dialog .cp-screen video{display:block;width:100%;height:100%;object-fit:contain;background:#050b16;aspect-ratio:16/9}
+#cp-dialog #cp-media-status{font:12px/1.4 system-ui,sans-serif;color:#b9c9c9;margin:8px auto 5px}
+#cp-dialog .cp-audience{margin:0 auto 4px;height:82px;}
+#cp-dialog #cp-room .cp-kicker{color:#ffe6b0}
